@@ -40,6 +40,8 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // Галерея не нужна ребёнку офлайн.
         globIgnores: ['**/ui.html', '**/gallery-*.{js,css}'],
+        // Иначе service worker отдаёт index.html на любую навигацию, и вместо галереи открывается игра.
+        navigateFallbackDenylist: [/\/ui\.html/],
       },
     }),
   ],

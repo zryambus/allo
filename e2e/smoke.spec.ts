@@ -22,3 +22,15 @@ test('страница не масштабируется и не прокруч�
   const scroll = await page.evaluate(() => document.scrollingElement!.scrollHeight - window.innerHeight);
   expect(scroll).toBeLessThanOrEqual(0);
 });
+
+test('после установки service worker галерея открывается, а не подменяется игрой', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve));
+    }
+  });
+  await page.goto('/ui.html');
+  await expect(page.getByRole('heading', { name: 'Алло! — UI-кит' })).toBeVisible();
+});
