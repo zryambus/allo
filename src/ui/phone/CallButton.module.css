@@ -26,6 +26,11 @@
   --shadow: var(--red-dark);
 }
 
+.button[data-variant='wave'] {
+  --color: var(--hint);
+  --shadow: #d98c00;
+}
+
 .button[data-pressed] {
   transform: translateY(var(--press-depth));
   box-shadow: 0 0 0 var(--shadow);

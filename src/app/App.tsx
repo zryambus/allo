@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAudio } from '../audio';
 import { PhoneIcon } from './PhoneIcon';
+import { PhoneScreen } from './PhoneScreen';
 
 type Power = 'off' | 'on';
 
@@ -30,9 +31,8 @@ export function App() {
   }
 
   return (
-    <main className="screen screen--on" data-testid="phone-on">
-      <PhoneIcon className="phone-on-icon" />
-      <p className="hint">Телефон включён</p>
+    <main className="phone" data-testid="phone-on">
+      <PhoneScreen />
     </main>
   );
 }

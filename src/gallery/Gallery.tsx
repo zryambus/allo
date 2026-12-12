@@ -47,7 +47,7 @@ const SCREENS: Record<string, { title: string; render: () => ReactNode }> = {
         name="Собачка"
         mood="waving"
         battery={0.3}
-        action={<CallButton variant="accept" label="Помахать" />}
+        action={<CallButton variant="wave" label="Помахать" size="large" />}
       />
     ),
   },

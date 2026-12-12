@@ -18,7 +18,7 @@
 
   /* Минимальная цель касания для детского пальца. */
   --touch-min: 72px;
-  --key-size: max(var(--touch-min), min(22vw, 96px));
+  --key-size: max(var(--touch-min), min(22vw, 96px, 11vh));
   --radius: 24px;
   --press-depth: 6px;
 }

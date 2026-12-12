@@ -1,10 +1,11 @@
 import { usePress } from '../usePress';
+import { HandIcon } from './HandIcon';
 import { HandsetIcon } from './HandsetIcon';
 import styles from './CallButton.module.css';
 
 export interface CallButtonProps {
-  /** accept — зелёная трубка (позвонить / ответить), hangup — красная (положить трубку). */
-  variant: 'accept' | 'hangup';
+  /** accept — зелёная трубка (позвонить / ответить), hangup — красная (положить трубку), wave — ладошка «помахать». */
+  variant: 'accept' | 'hangup' | 'wave';
   label: string;
   /** Пульсировать, привлекая внимание (входящий звонок). */
   attention?: boolean;
@@ -25,7 +26,7 @@ export function CallButton({ variant, label, attention = false, size = 'normal',
       aria-label={label}
       {...handlers}
     >
-      <HandsetIcon className={styles.icon} />
+      {variant === 'wave' ? <HandIcon className={styles.icon} /> : <HandsetIcon className={styles.icon} />}
     </button>
   );
 }

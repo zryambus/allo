@@ -1,0 +1,15 @@
+/* Между контактами и клавиатурой: номер, который набираем, или свободный набор с зелёной трубкой. */
+.middle {
+  flex: 1;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+@media (max-height: 720px) {
+  .middle {
+    min-height: 56px;
+  }
+}

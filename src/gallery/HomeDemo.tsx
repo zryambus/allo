@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ContactCard, ContactGrid, Keypad, NumberDisplay, OutgoingCallScreen, PhoneFrame, type Species } from '../ui';
 
 // Черновик главного экрана для проверки, что компоненты складываются в телефон.
-// Настоящая логика режима «Номер» — этап 4.
+// Настоящий экран режима «Номер» — src/app/PhoneScreen.tsx.
 const CONTACTS: { species: Species; name: string; number: string }[] = [
   { species: 'cat', name: 'Котик', number: '1' },
   { species: 'dog', name: 'Собачка', number: '23' },

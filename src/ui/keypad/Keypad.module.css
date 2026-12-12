@@ -5,3 +5,9 @@
   justify-content: center;
   padding-bottom: var(--press-depth);
 }
+
+@media (max-height: 720px) {
+  .keypad {
+    row-gap: 8px;
+  }
+}

@@ -40,3 +40,13 @@
   letter-spacing: 0.04em;
   line-height: 1.1;
 }
+
+/* Невысокие экраны (iPhone SE): контакты, номер и клавиатура должны поместиться без прокрутки. */
+@media (max-height: 720px) {
+  .card {
+    padding: 6px;
+  }
+  .avatar {
+    width: min(100%, 8vh) !important;
+  }
+}

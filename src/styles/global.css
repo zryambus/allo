@@ -67,10 +67,8 @@ button {
   height: 70%;
 }
 
-.phone-on-icon {
-  width: min(40vw, 180px);
-  color: var(--green);
-  animation: ring 0.5s ease-in-out 2;
+.phone {
+  height: 100%;
 }
 
 .hint {
@@ -85,18 +83,8 @@ button {
   }
 }
 
-@keyframes ring {
-  25% {
-    rotate: -12deg;
-  }
-  75% {
-    rotate: 12deg;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .power-button,
-  .phone-on-icon {
+  .power-button {
     animation: none;
   }
 }
