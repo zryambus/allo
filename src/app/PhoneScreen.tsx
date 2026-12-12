@@ -1,11 +1,12 @@
-// Телефон: главный экран режима «Номер» (контакты и клавиатура) или «Буквы», гудки и разговор.
+// Телефон: режимы «Номер» и «Буквы», входящие и исходящие звонки.
 import { useMemo, useState, type ReactNode } from 'react';
 import { useAudio } from '../audio';
-import { pack, type Contact } from '../content';
+import { incomingCallers, pack, type Contact } from '../content';
 import {
   CallButton,
   ContactCard,
   ContactGrid,
+  IncomingCallScreen,
   InCallScreen,
   Keypad,
   ModeSwitch,
@@ -17,18 +18,28 @@ import {
 } from '../ui';
 import { targetNumber, type Env, type HomeState, type TalkingState } from './call/machine';
 import { useCallFlow, type Timing } from './call/useCallFlow';
+import { useIncomingFlow, type IncomingTiming } from './incoming/useIncomingFlow';
 import { LettersMode } from './LettersMode';
-import { loadProgress, recordDial, recordRead, saveProgress, type Progress } from './progress';
+import { loadProgress, recordDial, recordIncoming, recordRead, saveProgress, type Progress } from './progress';
 import type { ReadingTiming } from './reading/useReadingFlow';
 import styles from './PhoneScreen.module.css';
 
 const characters = new Map(pack.characters.map((c) => [c.id, c]));
+const callers = incomingCallers(pack);
 const look = (contact: Contact) => {
   const character = characters.get(contact.character)!;
   return { species: character.species as Species, name: character.name };
 };
 
-export function PhoneScreen({ timing, readingTiming }: { timing?: Timing; readingTiming?: ReadingTiming }) {
+export function PhoneScreen({
+  timing,
+  readingTiming,
+  incomingTiming,
+}: {
+  timing?: Timing;
+  readingTiming?: ReadingTiming;
+  incomingTiming?: Partial<IncomingTiming>;
+}) {
   const audio = useAudio();
   const [progress, setProgress] = useState(loadProgress);
   const steps = pack.ladders.dialing;
@@ -42,6 +53,15 @@ export function PhoneScreen({ timing, readingTiming }: { timing?: Timing; readin
     env,
     timing,
     onDialed: (clean) => update((p) => recordDial(p, clean, steps.length)),
+  });
+  const incoming = useIncomingFlow({
+    audio,
+    callers,
+    step: progress.incoming.step,
+    canRing: progress.mode === 'digits' && state.phase === 'home' && !state.selected && !state.free,
+    onAccept: (id) => dispatch({ type: 'answerIncoming', id }),
+    onComplete: (clean) => update((p) => recordIncoming(p, clean)),
+    timing: incomingTiming,
   });
 
   function update(change: (p: Progress) => Progress) {
@@ -58,8 +78,22 @@ export function PhoneScreen({ timing, readingTiming }: { timing?: Timing; readin
       onToggle={() => update((p) => ({ ...p, mode: p.mode === 'digits' ? 'letters' : 'digits' }))}
     />
   );
-  const call =
-    state.phase === 'home' ? null : <CallView state={state} step={step} mode={progress.mode} dispatch={dispatch} />;
+  let call: ReactNode = null;
+  if (state.phase !== 'home') {
+    call = <CallView state={state} step={step} mode={progress.mode} dispatch={dispatch} />;
+  } else if (incoming.call) {
+    const { caller, activeSyllable } = incoming.call;
+    call = (
+      <IncomingCallScreen
+        species={look(caller.contact).species}
+        syllables={caller.syllables.map((syllable) => syllable.text)}
+        activeSyllable={activeSyllable}
+        onAccept={incoming.accept}
+        onDecline={incoming.decline}
+        onSyllable={progress.incoming.step > 0 ? incoming.tapSyllable : undefined}
+      />
+    );
+  }
 
   if (progress.mode === 'letters') {
     // Режим «Буквы» остаётся смонтированным во время звонка, чтобы не потерять задание.
@@ -69,6 +103,7 @@ export function PhoneScreen({ timing, readingTiming }: { timing?: Timing; readin
           <LettersMode
             step={progress.reading.step}
             inCall={call !== null}
+            onBetweenItems={incoming.offer}
             onRead={(clean) => update((p) => recordRead(p, clean, pack.ladders.reading.length))}
             onCall={(id) => dispatch({ type: 'dial', id })}
             modeSwitch={modeSwitch}
@@ -79,7 +114,7 @@ export function PhoneScreen({ timing, readingTiming }: { timing?: Timing; readin
       </>
     );
   }
-  if (state.phase !== 'home') return call;
+  if (call !== null || state.phase !== 'home') return call;
   return <Home state={state} env={env} dispatch={dispatch} modeSwitch={modeSwitch} />;
 }
 

@@ -57,6 +57,8 @@ export const Word = z.object({
   stress: z.number().int().min(0),
   /** Текст для TTS, если без него ударение ставится неверно (SpeechKit: «+» перед ударной гласной). */
   tts: z.string().optional(),
+  /** Ожидаемая длительность произнесения каждого слога во входящем звонке, мс. */
+  incomingMs: z.array(z.number().int().min(250).max(4000)).optional(),
 });
 
 export const Character = z.object({
@@ -163,6 +165,9 @@ export function parsePack(raw: unknown): Pack {
     pack.words.forEach((w, i) => {
       if (w.syllables.join('') !== w.text) issue(['words', i], `${w.text}: слоги не складываются в слово`);
       if (w.stress >= w.syllables.length) issue(['words', i], `${w.text}: ударение вне слова`);
+      if (w.incomingMs && w.incomingMs.length !== w.syllables.length) {
+        issue(['words', i, 'incomingMs'], `${w.text}: тайминг нужен для каждого слога`);
+      }
       // Односложные закрытые слова (КОТ) — сами себе слог; многосложные — из известных слогов.
       if (w.syllables.length > 1) {
         for (const s of w.syllables) if (!syllables.has(s)) issue(['words', i], `${w.text}: нет слога ${s}`);

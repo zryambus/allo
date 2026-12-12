@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AudioProvider, type AudioEngine, type PlayResult } from '../audio';
-import { pack } from '../content';
+import { clipId, pack } from '../content';
 import { PhoneScreen } from './PhoneScreen';
 import type { Timing } from './call/useCallFlow';
 
@@ -13,6 +13,10 @@ function fakeEngine() {
   const engine = {
     play: vi.fn((id: string) => {
       played.push(id);
+      return Promise.resolve<PlayResult>('ended');
+    }),
+    playSequence: vi.fn((clips: string[]) => {
+      played.push(...clips);
       return Promise.resolve<PlayResult>('ended');
     }),
     dtmf: vi.fn((key: string) => {
@@ -119,5 +123,39 @@ describe('экран «Позвони по номеру»', () => {
     expect(first).toHaveAttribute('data-state', 'idle');
     await advance(TIMING.pauseHint);
     expect(first).toHaveAttribute('data-state', 'hint');
+  });
+
+  it('входящий ждёт конца задания и после разговора начинает следующее', async () => {
+    localStorage.setItem('allo.progress.v1', JSON.stringify({ mode: 'letters' }));
+    const { engine, played } = fakeEngine();
+    const letters = pack.ladders.reading[0]!;
+    if (letters.kind !== 'sounds') throw new Error('Первая ступень чтения должна быть про звуки');
+    const [first, second] = letters.letters;
+    render(
+      <AudioProvider engine={engine}>
+        <PhoneScreen timing={TIMING} incomingTiming={{ cooldown: 100 }} />
+      </AudioProvider>,
+    );
+    await flush();
+    await advance(100);
+    expect(screen.queryByRole('button', { name: 'Ответить' })).not.toBeInTheDocument();
+
+    press(first!);
+    await flush();
+    expect(screen.getByRole('button', { name: 'Ответить' })).toBeVisible();
+    expect(played).not.toContain(clipId.sound(second!));
+    press('Ответить');
+    expect(screen.getByRole('button', { name: /^Положить трубку/ })).toBeVisible();
+    expect(played).not.toContain('loop:ringback');
+    expect(played).not.toContain(clipId.sound(second!));
+
+    press(screen.getByRole('button', { name: /^Положить трубку/ }).getAttribute('aria-label')!);
+    await flush();
+    expect(played).toContain(clipId.sound(second!));
+    expect(screen.getByRole('button', { name: second })).toBeVisible();
+    expect(JSON.parse(localStorage.getItem('allo.progress.v1')!)).toMatchObject({
+      reading: { step: 0, streak: 1 },
+      incoming: { step: 0, streak: 1 },
+    });
   });
 });

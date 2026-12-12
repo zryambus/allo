@@ -307,14 +307,16 @@
       "lang": "ru",
       "syllables": ["ЛИ", "СА"],
       "stress": 1,
-      "tts": "лис+а"
+      "tts": "лис+а",
+      "incomingMs": [1750, 1750]
     },
     {
       "text": "СОВА",
       "lang": "ru",
       "syllables": ["СО", "ВА"],
       "stress": 1,
-      "tts": "сов+а"
+      "tts": "сов+а",
+      "incomingMs": [1750, 1750]
     },
     {
       "text": "ВАЗА",
@@ -335,13 +337,15 @@
       "lang": "ru",
       "syllables": ["МИ", "ША"],
       "stress": 0,
-      "tts": "м+иша"
+      "tts": "м+иша",
+      "incomingMs": [1750, 1750]
     },
     {
       "text": "КОТ",
       "lang": "ru",
       "syllables": ["КОТ"],
-      "stress": 0
+      "stress": 0,
+      "incomingMs": [1000]
     },
     {
       "text": "ДОМ",

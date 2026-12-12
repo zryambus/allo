@@ -37,6 +37,10 @@ const SCREENS: Record<string, { title: string; render: () => ReactNode }> = {
     title: 'Входящий: кто звонит?',
     render: () => <IncomingCallScreen species="bear" syllables={['МИ', 'ША']} activeSyllable={0} battery={0.8} />,
   },
+  'incoming-tap': {
+    title: 'Входящий: нажми на слог',
+    render: () => <IncomingTapDemo />,
+  },
   'incoming-revealed': {
     title: 'Входящий: ответили',
     render: () => <IncomingCallScreen species="bear" syllables={['МИ', 'ША']} revealed battery={0.8} />,
@@ -250,6 +254,20 @@ function BlendDemo() {
       active={merged < syllables.length ? merged : null}
       hint={merged === 0}
       onMerge={() => setMerged((m) => m + 1)}
+    />
+  );
+}
+
+function IncomingTapDemo() {
+  const [active, setActive] = useState<number | null>(null);
+  return (
+    <IncomingCallScreen
+      species="bear"
+      syllables={['МИ', 'ША']}
+      activeSyllable={active}
+      onSyllable={setActive}
+      onDecline={() => setActive(null)}
+      battery={0.8}
     />
   );
 }

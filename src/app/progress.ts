@@ -16,6 +16,8 @@ export interface Progress {
   dialing: Ladder;
   /** Ступень чтения в режиме «Буквы». */
   reading: Ladder;
+  /** Ступень входящих звонков «Кто звонит?». */
+  incoming: Ladder;
   /** Какой режим открыт на главном экране. */
   mode: Mode;
 }
@@ -23,6 +25,7 @@ export interface Progress {
 export const initialProgress: Progress = {
   dialing: { step: 0, streak: 0 },
   reading: { step: 0, streak: 0 },
+  incoming: { step: 0, streak: 0 },
   mode: 'digits',
 };
 
@@ -39,6 +42,7 @@ export function loadProgress(storage: Pick<Storage, 'getItem'> | undefined = glo
     return {
       dialing: ladder(parsed.dialing),
       reading: ladder(parsed.reading),
+      incoming: ladder(parsed.incoming),
       mode: parsed.mode === 'letters' ? 'letters' : 'digits',
     };
   } catch {
@@ -77,4 +81,8 @@ export function recordDial(progress: Progress, clean: boolean, stepCount: number
 /** Выполненное задание в режиме «Буквы». */
 export function recordRead(progress: Progress, clean: boolean, stepCount: number): Progress {
   return { ...progress, reading: advance(progress.reading, clean, stepCount) };
+}
+
+export function recordIncoming(progress: Progress, clean: boolean): Progress {
+  return { ...progress, incoming: advance(progress.incoming, clean, 2) };
 }

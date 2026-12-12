@@ -81,12 +81,11 @@ describe('Кнопки', () => {
 
   it('IncomingCallScreen сообщает, какой слог нажат', () => {
     const onSyllable = vi.fn();
-    const { container } = render(
-      <IncomingCallScreen species="bear" syllables={['МИ', 'ША']} activeSyllable={1} onSyllable={onSyllable} />,
-    );
-    const syllables = container.querySelectorAll('button[tabindex="-1"]');
-    expect(syllables[1]).toHaveAttribute('data-active', 'true');
-    fireEvent.pointerDown(syllables[0]!);
+    render(<IncomingCallScreen species="bear" syllables={['МИ', 'ША']} activeSyllable={1} onSyllable={onSyllable} />);
+    expect(screen.getByRole('button', { name: 'ША' })).toHaveAttribute('data-active', 'true');
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'МИ' }));
     expect(onSyllable).toHaveBeenCalledWith(0);
+    fireEvent.click(screen.getByRole('button', { name: 'ША' }), { detail: 0 });
+    expect(onSyllable).toHaveBeenLastCalledWith(1);
   });
 });

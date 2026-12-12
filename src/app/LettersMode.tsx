@@ -10,8 +10,9 @@ import styles from './LettersMode.module.css';
 export interface LettersModeProps {
   /** Номер ступени чтения из pack.ladders.reading. */
   step: number;
-  /** Идёт звонок контакту (экран режима скрыт, но его состояние сохраняется). */
+  /** Идёт звонок (экран режима скрыт, но его состояние сохраняется). */
   inCall: boolean;
+  onBetweenItems?: () => boolean;
   onRead: (clean: boolean) => void;
   onCall: (contactId: string) => void;
   /** Переключатель режима для угла клавиатуры / низа экрана. */
@@ -22,12 +23,20 @@ export interface LettersModeProps {
 /** Ступени до этой включительно — с образцом слияния (звуки, пары гласных, слоги). */
 const DEMO_UNTIL = 2;
 
-export function LettersMode({ step, inCall, onRead, onCall, modeSwitch, timing }: LettersModeProps) {
+export function LettersMode({ step, inCall, onBetweenItems, onRead, onCall, modeSwitch, timing }: LettersModeProps) {
   const audio = useAudio();
   const ladder = pack.ladders.reading;
   const index = Math.min(step, ladder.length - 1);
   const env = useMemo<ReadingEnv>(() => ({ pack, step: ladder[index]!, demo: index <= DEMO_UNTIL }), [ladder, index]);
-  const { state, dispatch, autoProgress } = useReadingFlow({ audio, env, onRead, onCall, timing });
+  const { state, dispatch, autoProgress } = useReadingFlow({
+    audio,
+    env,
+    onRead,
+    onCall,
+    onBetweenItems,
+    inCall,
+    timing,
+  });
 
   // Звонок закончился — следующее задание.
   const wasInCall = useRef(inCall);

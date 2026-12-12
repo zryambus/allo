@@ -85,6 +85,41 @@ export interface ClipSpec {
   say: string;
 }
 
+/** Подготовленное имя для входящего звонка и караоке-подсветки. */
+export interface IncomingCaller {
+  contact: Contact;
+  wordClipId: string;
+  syllables: { text: string; clipId: string; blendClipId?: string; durationMs: number }[];
+}
+
+/** Контакты с размеченным именем и готовыми клипами для чтения по слогам. */
+export function incomingCallers(pack: Pack): IncomingCaller[] {
+  const words = new Map(pack.words.map((word) => [word.text, word]));
+  const syllables = new Map(pack.syllables.map((syllable) => [syllable.text, syllable]));
+
+  return pack.contacts.flatMap((contact) => {
+    const word = contact.word ? words.get(contact.word) : undefined;
+    const incomingMs = word?.incomingMs;
+    if (!word || !incomingMs || incomingMs.length !== word.syllables.length) return [];
+
+    const readable = word.syllables.every((text) => syllables.has(text) || word.syllables.length === 1);
+    if (!readable) return [];
+
+    return [
+      {
+        contact,
+        wordClipId: clipId.word(word.text),
+        syllables: word.syllables.map((text, index) => ({
+          text,
+          clipId: word.syllables.length === 1 ? clipId.word(word.text) : clipId.syllable(text),
+          ...(syllables.get(text)?.blend ? { blendClipId: clipId.blend(text) } : {}),
+          durationMs: incomingMs[index]!,
+        })),
+      },
+    ];
+  });
+}
+
 /** Медленный синтез носителя: модель сама тянет звуки, растягивать приходится меньше. */
 const SLOW = 0.5;
 const SOUND_SEC = 0.8;

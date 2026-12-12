@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildManifest, clipId, slug } from './clips.ts';
+import { buildManifest, clipId, incomingCallers, slug } from './clips.ts';
 import { parsePack, type Pack } from './schema.ts';
 
 const ru = JSON.parse(readFileSync('src/content/packs/ru.json', 'utf8')) as Pack;
@@ -40,6 +40,19 @@ describe('русский пак', () => {
     const first = pack.contacts.map((c) => c.number[0]);
     expect(new Set(first).size).toBe(first.length);
   });
+
+  it('входящие звонки используют размеченные имена и существующие клипы', () => {
+    const callers = incomingCallers(pack);
+    expect(callers.map(({ contact }) => contact.id)).toEqual(['cat', 'bear', 'fox', 'owl']);
+    for (const caller of callers) {
+      expect(manifest.some((clip) => clip.id === caller.wordClipId)).toBe(true);
+      expect(caller.syllables.every(({ clipId: id }) => manifest.some((clip) => clip.id === id))).toBe(true);
+      expect(caller.syllables.every(({ blendClipId: id }) => !id || manifest.some((clip) => clip.id === id))).toBe(
+        true,
+      );
+      expect(caller.syllables.every(({ durationMs }) => durationMs >= 250)).toBe(true);
+    }
+  });
 });
 
 describe('проверки связей', () => {
@@ -55,6 +68,12 @@ describe('проверки связей', () => {
     const bad = clone();
     bad.contacts[0]!.character = 'dragon';
     expect(() => parsePack(bad)).toThrow(/нет персонажа dragon/);
+  });
+
+  it('тайминг входящего имени должен совпадать с числом слогов', () => {
+    const bad = clone();
+    bad.words.find((word) => word.text === 'МИША')!.incomingMs = [900];
+    expect(() => parsePack(bad)).toThrow(/тайминг нужен для каждого слога/);
   });
 
   it('протяжное слияние со взрывной отвергается', () => {

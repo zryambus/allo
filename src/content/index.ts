@@ -4,7 +4,16 @@ import { parsePack } from './schema.ts';
 
 export const pack = parsePack(ruPack);
 
-export { clipId, contactLines, slug, buildManifest, type ClipSpec, type ClipSource } from './clips.ts';
+export {
+  clipId,
+  contactLines,
+  slug,
+  buildManifest,
+  incomingCallers,
+  type ClipSpec,
+  type ClipSource,
+  type IncomingCaller,
+} from './clips.ts';
 export { parsePack } from './schema.ts';
 export type {
   Character,

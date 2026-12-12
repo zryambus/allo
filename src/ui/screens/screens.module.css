@@ -115,11 +115,14 @@
 }
 
 .syllable {
+  display: grid;
+  place-items: center;
   border: none;
   background: transparent;
   color: var(--ink);
   font: inherit;
   padding: 8px 10px;
+  min-width: var(--touch-min);
   min-height: var(--touch-min);
   border-radius: 16px;
   transition:
