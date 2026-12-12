@@ -109,20 +109,29 @@ describe('звонок без набора', () => {
 describe('разговор', () => {
   const ringing: State = { phase: 'ringing', callee: { kind: 'contact', id: 'cat' } };
 
-  it('после гудков — приветствие, просьба, ожидание действия, похвала, прощание, домой', () => {
+  it('после гудков — приветствие, рассказ, просьба, ожидание действия, похвала, прощание, домой', () => {
     let r = reduce(ringing, { type: 'ringDone' }, env(3));
     expect(r.effects).toEqual([{ kind: 'stopRing' }, { kind: 'line', clip: 'line-cat-greeting-1', seq: 1 }]);
     r = reduce(r.state, { type: 'lineEnded', seq: 1 }, env(3));
-    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-action-1', seq: 2 }]);
+    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-chat-1', seq: 2 }]);
     r = reduce(r.state, { type: 'lineEnded', seq: 2 }, env(3));
+    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-action-1', seq: 3 }]);
+    r = reduce(r.state, { type: 'lineEnded', seq: 3 }, env(3));
     expect(r.state).toMatchObject({ phase: 'talking', waiting: true, action: 'wave' });
     r = reduce(r.state, { type: 'action' }, env(3));
     expect(r.state).toMatchObject({ acted: true });
-    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-praise-1', seq: 3 }]);
-    r = reduce(r.state, { type: 'lineEnded', seq: 3 }, env(3));
-    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-goodbye-1', seq: 4 }]);
+    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-praise-1', seq: 4 }]);
     r = reduce(r.state, { type: 'lineEnded', seq: 4 }, env(3));
+    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-goodbye-1', seq: 5 }]);
+    r = reduce(r.state, { type: 'lineEnded', seq: 5 }, env(3));
     expect(r.state).toEqual(initialState);
+  });
+
+  it('просьба выбирается из вариантов, и ожидается её действие', () => {
+    const second: Env = { ...env(3), pick: (n) => n - 1 };
+    const r = run([{ type: 'ringDone' }], second, ringing);
+    expect(r.state).toMatchObject({ action: 'tap' });
+    expect((r.state as { script: { clip: string }[] }).script.map((line) => line.clip)).toContain('line-cat-action-2');
   });
 
   it('окончание устаревшей реплики игнорируется', () => {
@@ -132,15 +141,20 @@ describe('разговор', () => {
 
   it('без действия просьба повторяется один раз, потом прощание без похвалы', () => {
     let state = run(
-      [{ type: 'ringDone' }, { type: 'lineEnded', seq: 1 }, { type: 'lineEnded', seq: 2 }],
+      [
+        { type: 'ringDone' },
+        { type: 'lineEnded', seq: 1 },
+        { type: 'lineEnded', seq: 2 },
+        { type: 'lineEnded', seq: 3 },
+      ],
       env(3),
       ringing,
     ).state;
     let r = reduce(state, { type: 'waitTimeout' }, env(3));
-    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-action-1', seq: 3 }]);
-    state = reduce(r.state, { type: 'lineEnded', seq: 3 }, env(3)).state;
+    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-action-1', seq: 4 }]);
+    state = reduce(r.state, { type: 'lineEnded', seq: 4 }, env(3)).state;
     r = reduce(state, { type: 'waitTimeout' }, env(3));
-    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-goodbye-1', seq: 4 }]);
+    expect(r.effects).toEqual([{ kind: 'line', clip: 'line-cat-goodbye-1', seq: 5 }]);
   });
 
   it('красная трубка в любой момент возвращает домой и глушит звук', () => {

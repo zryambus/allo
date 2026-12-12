@@ -1,7 +1,7 @@
 // Автомат режима «Позвони по номеру»: главный экран (выбор контакта и набор) → гудки → разговор → главный.
 // Чистая функция без React, таймеров и звука: возвращает новое состояние и список эффектов,
 // которые исполняет useCallFlow (звук — сразу в обработчике касания, это важно для iOS).
-import { clipId, numberAt, type Contact, type DialingStep } from '../../content';
+import { clipId, numberAt, type Contact, type DialingStep, type LineKind } from '../../content';
 
 /** Сколько цифр можно набрать «просто так», прежде чем дозвонишься до случайного абонента. */
 export const FREE_MAX = 7;
@@ -16,7 +16,7 @@ export interface Env {
 /** Кому звоним: контакту или «случайному» абоненту за выдуманным номером. */
 export type Callee = { kind: 'contact'; id: string } | { kind: 'random'; id: string };
 
-export type ActionKind = Contact['lines']['action']['kind'];
+export type ActionKind = Contact['lines']['actions'][number]['kind'];
 
 export interface Line {
   clip: string;
@@ -206,17 +206,19 @@ function startTalking(callee: Callee, env: Env): TalkingState {
     return { ...base, script: [{ clip: clipId.phrase('random-call'), kind: 'say' }], action: null };
   }
   const contact = env.contacts.find((c) => c.id === callee.id)!;
-  const { greeting, praise, goodbye, action } = contact.lines;
-  const variant = (kind: 'greeting' | 'praise' | 'goodbye', n: number) => clipId.line(contact.id, kind, env.pick(n));
+  const { greeting, chat, praise, goodbye, actions } = contact.lines;
+  const variant = (kind: LineKind, n: number) => clipId.line(contact.id, kind, env.pick(n));
+  const actionIndex = env.pick(actions.length);
   return {
     ...base,
     script: [
       { clip: variant('greeting', greeting.length), kind: 'say' },
-      { clip: clipId.line(contact.id, 'action', 0), kind: 'prompt' },
+      ...(chat.length ? [{ clip: variant('chat', chat.length), kind: 'say' as const }] : []),
+      { clip: clipId.line(contact.id, 'action', actionIndex), kind: 'prompt' },
       { clip: variant('praise', praise.length), kind: 'say' },
       { clip: variant('goodbye', goodbye.length), kind: 'say' },
     ],
-    action: action.kind,
+    action: actions[actionIndex]!.kind,
   };
 }
 

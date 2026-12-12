@@ -1,6 +1,6 @@
 // id аудиоклипов и манифест озвучки, выводимые из контент-пака.
 // Игра ищет клипы по этим id (public/audio/<id>.mp3), скрипт scripts/audio-build.ts их генерирует.
-import type { Contact, Cut, Lines, Pack, Voice } from './schema.ts';
+import type { Contact, Cut, LineKind, Pack, Voice } from './schema.ts';
 
 const TRANSLIT: Record<string, string> = {
   а: 'a',
@@ -53,7 +53,7 @@ export const clipId = {
   syllable: (syllable: string) => `syl-${slug(syllable)}`,
   word: (word: string) => `word-${slug(word)}`,
   phrase: (key: string) => `phrase-${key}`,
-  line: (contact: string, kind: keyof Lines, index: number) => `line-${contact}-${kind}-${index + 1}`,
+  line: (contact: string, kind: LineKind, index: number) => `line-${contact}-${kind}-${index + 1}`,
 };
 
 /** Как получить клип. */
@@ -233,13 +233,17 @@ export function buildManifest(pack: Pack): ClipSpec[] {
 }
 
 /** Все реплики контакта с их id. */
-export function contactLines(contact: Contact): { id: string; kind: keyof Lines; text: string }[] {
-  const { greeting, action, praise, goodbye } = contact.lines;
-  const list = (kind: 'greeting' | 'praise' | 'goodbye', texts: string[]) =>
+export function contactLines(contact: Contact): { id: string; kind: LineKind; text: string }[] {
+  const { greeting, chat, actions, praise, goodbye } = contact.lines;
+  const list = (kind: LineKind, texts: string[]) =>
     texts.map((text, i) => ({ id: clipId.line(contact.id, kind, i), kind, text }));
   return [
     ...list('greeting', greeting),
-    { id: clipId.line(contact.id, 'action', 0), kind: 'action' as const, text: action.prompt },
+    ...list('chat', chat),
+    ...list(
+      'action',
+      actions.map((action) => action.prompt),
+    ),
     ...list('praise', praise),
     ...list('goodbye', goodbye),
   ];

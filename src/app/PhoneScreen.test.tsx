@@ -50,8 +50,13 @@ describe('экран «Позвони по номеру»', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     localStorage.clear();
+    // Первые варианты реплик: у Котика первая просьба — помахать.
+    vi.spyOn(Math, 'random').mockReturnValue(0);
   });
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
 
   it('звонок Котику: выбор, набор, гудки, разговор с действием, возврат домой', async () => {
     const { engine, played } = fakeEngine();
@@ -61,12 +66,13 @@ describe('экран «Позвони по номеру»', () => {
       </AudioProvider>,
     );
     const cat = pack.contacts.find((c) => c.id === 'cat')!;
-    const digit = cat.number[0]!;
+    const [first, digit] = [cat.number[0]!, cat.number[1]!];
 
     press('Котик');
     expect(played).toContain('phrase-call-cat');
-    expect(screen.getByRole('button', { name: digit })).toHaveAttribute('data-state', 'hint');
+    expect(screen.getByRole('button', { name: first })).toHaveAttribute('data-state', 'hint');
 
+    press(first);
     press(digit);
     expect(played).toEqual(expect.arrayContaining([`dtmf:${digit}`, `digit-${digit}`]));
     expect(screen.getByRole('button', { name: 'Положить трубку, Котик' })).toBeInTheDocument();
@@ -95,7 +101,7 @@ describe('экран «Позвони по номеру»', () => {
       </AudioProvider>,
     );
     press('Мишка');
-    press(pack.contacts.find((c) => c.id === 'bear')!.number[0]!);
+    for (const digit of pack.contacts.find((c) => c.id === 'bear')!.number.slice(0, 2)) press(digit);
     press('Положить трубку, Мишка');
     expect(spies.stopAll).toHaveBeenCalled();
     await advance(TIMING.ringDelay + TIMING.ring);
@@ -179,7 +185,7 @@ describe('экран «Позвони по номеру»', () => {
     const { rerender } = render(game(0.01));
     const cat = pack.contacts.find((c) => c.id === 'cat')!;
     press('Котик');
-    press(cat.number[0]!);
+    for (const digit of cat.number.slice(0, 2)) press(digit);
     await advance(TIMING.ringDelay + TIMING.ring);
     await flush();
     expect(screen.getByRole('button', { name: 'Помахать' })).toBeVisible();

@@ -5,14 +5,21 @@ import { expect, test } from '@playwright/test';
 test('набрать номер Котика → гудки → разговор → помахать → снова главный экран', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  // Первые варианты реплик: у Котика первая просьба — помахать.
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.getByRole('button', { name: 'Включить телефон' }).tap();
 
+  // Номер Котика начинается с 15; на первой ступени набирают две цифры.
   await page.getByRole('button', { name: 'Котик' }).tap();
-  const one = page.getByRole('button', { name: '1', exact: true });
-  await expect(one).toHaveAttribute('data-state', 'hint');
-  await one.tap();
+  for (const digit of ['1', '5']) {
+    const key = page.getByRole('button', { name: digit, exact: true });
+    await expect(key).toHaveAttribute('data-state', 'hint');
+    await key.tap();
+  }
 
   await expect(page.getByRole('button', { name: 'Положить трубку, Котик' })).toBeVisible();
   const wave = page.getByRole('button', { name: 'Помахать' });

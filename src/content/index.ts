@@ -22,6 +22,7 @@ export type {
   Lang,
   Letter,
   Lines,
+  LineKind,
   Pack,
   ReadingStep,
   Syllable,

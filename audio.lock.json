@@ -125,6 +125,22 @@
       "hash": "282f47c8043ca589",
       "source": "tts"
     },
+    "line-bear-action-2": {
+      "hash": "c64fd8b897988f39",
+      "source": "tts"
+    },
+    "line-bear-chat-1": {
+      "hash": "44fcd2db10bfb17d",
+      "source": "tts"
+    },
+    "line-bear-chat-2": {
+      "hash": "e3746678f611a4fb",
+      "source": "tts"
+    },
+    "line-bear-chat-3": {
+      "hash": "1b1d43962b5c3ef6",
+      "source": "tts"
+    },
     "line-bear-goodbye-1": {
       "hash": "9ee07c61ed9168c1",
       "source": "tts"
@@ -141,6 +157,10 @@
       "hash": "5fe368af7801cb19",
       "source": "tts"
     },
+    "line-bear-greeting-3": {
+      "hash": "b244207ac6c85175",
+      "source": "tts"
+    },
     "line-bear-praise-1": {
       "hash": "c418cbbe984d948e",
       "source": "tts"
@@ -149,8 +169,28 @@
       "hash": "51a8e76b72f64ea0",
       "source": "tts"
     },
+    "line-bear-praise-3": {
+      "hash": "80287b3eafd0ff04",
+      "source": "tts"
+    },
     "line-bunny-action-1": {
       "hash": "f5b1728a933c2ead",
+      "source": "tts"
+    },
+    "line-bunny-action-2": {
+      "hash": "a48398212fe73349",
+      "source": "tts"
+    },
+    "line-bunny-chat-1": {
+      "hash": "20a9bbd1d711f9ea",
+      "source": "tts"
+    },
+    "line-bunny-chat-2": {
+      "hash": "e81369e7693040dd",
+      "source": "tts"
+    },
+    "line-bunny-chat-3": {
+      "hash": "a1da783f039a1578",
       "source": "tts"
     },
     "line-bunny-goodbye-1": {
@@ -177,8 +217,28 @@
       "hash": "887ba3bf3149dc63",
       "source": "tts"
     },
+    "line-bunny-praise-3": {
+      "hash": "6374dc0bbd4b746a",
+      "source": "tts"
+    },
     "line-cat-action-1": {
       "hash": "cd224f175a26f8d2",
+      "source": "tts"
+    },
+    "line-cat-action-2": {
+      "hash": "64b3b6bbbb6e02ec",
+      "source": "tts"
+    },
+    "line-cat-chat-1": {
+      "hash": "d98b752939320dab",
+      "source": "tts"
+    },
+    "line-cat-chat-2": {
+      "hash": "0d5d7cb2fa24dcb0",
+      "source": "tts"
+    },
+    "line-cat-chat-3": {
+      "hash": "a21f94d642d617d4",
       "source": "tts"
     },
     "line-cat-goodbye-1": {
@@ -189,12 +249,20 @@
       "hash": "6bfe79b5a688d4ce",
       "source": "tts"
     },
+    "line-cat-goodbye-3": {
+      "hash": "17f65bf52707b51a",
+      "source": "tts"
+    },
     "line-cat-greeting-1": {
       "hash": "d9480801ab30c050",
       "source": "tts"
     },
     "line-cat-greeting-2": {
       "hash": "45a7ba02e598a5b3",
+      "source": "tts"
+    },
+    "line-cat-greeting-3": {
+      "hash": "cde01ee48703a2dd",
       "source": "tts"
     },
     "line-cat-praise-1": {
@@ -205,8 +273,28 @@
       "hash": "28d13f75cc471312",
       "source": "tts"
     },
+    "line-cat-praise-3": {
+      "hash": "c233caa46fe1a8b8",
+      "source": "tts"
+    },
     "line-dog-action-1": {
       "hash": "f8fbc331259a292c",
+      "source": "tts"
+    },
+    "line-dog-action-2": {
+      "hash": "829f4a88c37f0795",
+      "source": "tts"
+    },
+    "line-dog-chat-1": {
+      "hash": "85a98c3cceaeb4f5",
+      "source": "tts"
+    },
+    "line-dog-chat-2": {
+      "hash": "f33ad48b41ebb1d9",
+      "source": "tts"
+    },
+    "line-dog-chat-3": {
+      "hash": "43fc92f9b5c8bd39",
       "source": "tts"
     },
     "line-dog-goodbye-1": {
@@ -217,12 +305,20 @@
       "hash": "38c50eeb2ead878a",
       "source": "tts"
     },
+    "line-dog-goodbye-3": {
+      "hash": "86fea66be20399ae",
+      "source": "tts"
+    },
     "line-dog-greeting-1": {
       "hash": "f911f17b8e93e08c",
       "source": "tts"
     },
     "line-dog-greeting-2": {
       "hash": "18bacf6925c3f242",
+      "source": "tts"
+    },
+    "line-dog-greeting-3": {
+      "hash": "67ffb167a09d646e",
       "source": "tts"
     },
     "line-dog-praise-1": {
@@ -233,8 +329,28 @@
       "hash": "55b86c660ed1194b",
       "source": "tts"
     },
+    "line-dog-praise-3": {
+      "hash": "0d3ad6029a29267c",
+      "source": "tts"
+    },
     "line-fox-action-1": {
       "hash": "16474268294854f6",
+      "source": "tts"
+    },
+    "line-fox-action-2": {
+      "hash": "cf0931dedde4b2c4",
+      "source": "tts"
+    },
+    "line-fox-chat-1": {
+      "hash": "cfcf76518c89fe7b",
+      "source": "tts"
+    },
+    "line-fox-chat-2": {
+      "hash": "898d931af7b6c107",
+      "source": "tts"
+    },
+    "line-fox-chat-3": {
+      "hash": "9fa1c3513e827a78",
       "source": "tts"
     },
     "line-fox-goodbye-1": {
@@ -245,12 +361,20 @@
       "hash": "26f00bb2cd472156",
       "source": "tts"
     },
+    "line-fox-goodbye-3": {
+      "hash": "2173f4bd5c94deab",
+      "source": "tts"
+    },
     "line-fox-greeting-1": {
       "hash": "075438fd23346bfd",
       "source": "tts"
     },
     "line-fox-greeting-2": {
       "hash": "0796970ef4b26f9b",
+      "source": "tts"
+    },
+    "line-fox-greeting-3": {
+      "hash": "b15513244cf25756",
       "source": "tts"
     },
     "line-fox-praise-1": {
@@ -261,8 +385,28 @@
       "hash": "1a2b2e76f2aaae5b",
       "source": "tts"
     },
+    "line-fox-praise-3": {
+      "hash": "a11154e27cf494a0",
+      "source": "tts"
+    },
     "line-owl-action-1": {
       "hash": "8f71d20235e57fbf",
+      "source": "tts"
+    },
+    "line-owl-action-2": {
+      "hash": "c95ccf422dff7f17",
+      "source": "tts"
+    },
+    "line-owl-chat-1": {
+      "hash": "4a16cec275ad5713",
+      "source": "tts"
+    },
+    "line-owl-chat-2": {
+      "hash": "4c280ea36b15e299",
+      "source": "tts"
+    },
+    "line-owl-chat-3": {
+      "hash": "0a408eb3cfe23c4a",
       "source": "tts"
     },
     "line-owl-goodbye-1": {
@@ -287,6 +431,10 @@
     },
     "line-owl-praise-2": {
       "hash": "4f4e8b4ad3c1f62a",
+      "source": "tts"
+    },
+    "line-owl-praise-3": {
+      "hash": "89716c85f48650bb",
       "source": "tts"
     },
     "phrase-answer": {
@@ -521,6 +669,10 @@
       "hash": "ecbaa4e23505bd88",
       "source": "tts"
     },
+    "word-lama": {
+      "hash": "912228badce5154f",
+      "source": "tts"
+    },
     "word-lapa": {
       "hash": "9f2b4b000f70f57b",
       "source": "tts"
@@ -529,8 +681,16 @@
       "hash": "74e2dcdef5334d34",
       "source": "tts"
     },
+    "word-liza": {
+      "hash": "c068e4637643d058",
+      "source": "tts"
+    },
     "word-mama": {
       "hash": "7688be7820794db0",
+      "source": "tts"
+    },
+    "word-masha": {
+      "hash": "864d765963a7f52a",
       "source": "tts"
     },
     "word-misha": {
@@ -539,6 +699,14 @@
     },
     "word-papa": {
       "hash": "315c2ba49c17fb8f",
+      "source": "tts"
+    },
+    "word-pasha": {
+      "hash": "da83f99e21fc4876",
+      "source": "tts"
+    },
+    "word-sasha": {
+      "hash": "1b551f702e2c8b1c",
       "source": "tts"
     },
     "word-sok": {

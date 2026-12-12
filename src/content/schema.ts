@@ -74,10 +74,15 @@ export const Character = z.object({
 /** Реплики разговора. Несколько вариантов — чтобы не надоедало. */
 export const Lines = z.object({
   greeting: z.array(z.string()).min(1),
-  action: z.object({ kind: z.enum(['wave', 'tap']), prompt: z.string() }),
+  /** Короткий рассказ о себе после приветствия; в разговоре звучит один случайный. */
+  chat: z.array(z.string()).default([]),
+  /** Просьбы к ребёнку; в разговоре — одна случайная. */
+  actions: z.array(z.object({ kind: z.enum(['wave', 'tap']), prompt: z.string() })).min(1),
   praise: z.array(z.string()).min(1),
   goodbye: z.array(z.string()).min(1),
 });
+
+export type LineKind = 'greeting' | 'chat' | 'action' | 'praise' | 'goodbye';
 
 export const Contact = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),

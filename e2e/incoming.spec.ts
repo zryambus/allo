@@ -18,8 +18,10 @@ test('входящий ждёт, пока ребёнок набирает ном
   await expect(page.getByRole('button', { name: 'Котик' })).toBeVisible();
 
   const nextDigit = page.locator('button[data-state="hint"]');
-  await expect(nextDigit).toBeVisible();
-  await nextDigit.tap();
+  for (let i = 0; i < 2; i++) {
+    await expect(nextDigit).toBeVisible();
+    await nextDigit.tap();
+  }
   await expect(page.getByRole('button', { name: 'Положить трубку, Котик' })).toBeVisible();
 });
 
