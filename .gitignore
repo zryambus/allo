@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# deps & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# tests
+playwright-report/
+test-results/
+
+# tts
+.tts-cache/
+audio-samples/
+
+# logs & editors
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

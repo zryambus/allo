@@ -1,0 +1,50 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Проект
+
+«Алло!» — PWA-игра в виде телефона для ребёнка 3,5 лет: набор номера цифрами и обучение слиянию звуков в слоги. Всё, что видит ребёнок, — на русском, без текста-инструкций (только озвучка).
+
+Перед работой над любым этапом прочитать:
+
+- [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) — игровой процесс, педагогика чтения, технические решения и почему.
+- [docs/ROADMAP.md](docs/ROADMAP.md) — этапы 0–9, зависимости между ними, критерии готовности. Этап 0 (каркас) сделан.
+
+## Команды
+
+```bash
+npm run dev            # dev-сервер (с --host, чтобы открыть с телефона в той же сети)
+npm run build          # tsc -b + vite build (генерирует service worker и манифест)
+npm run lint           # oxlint + prettier --check
+npm run format         # prettier --write
+npm run typecheck      # tsc -b
+npm test               # vitest (jsdom), unit-тесты src/**/*.test.ts(x)
+npx vitest run src/app/App.test.tsx   # один файл; -t "имя теста" — один тест
+npm run test:e2e       # Playwright против production-сборки, профили iphone (WebKit) и android (Chromium)
+npx playwright test -g "касанием" --project android   # один e2e-тест в одном профиле
+npm run icons          # перерисовать PNG-иконки PWA из public/favicon.svg
+npm run audio:samples  # образцы голосов SpeechKit → audio-samples/ (нужен .env)
+npm run audio:lab      # прототип отдельных звуков и слияний → audio-samples/slow/ (нужен .env)
+```
+
+Перед первым `test:e2e` нужно `npx playwright install chromium webkit`.
+
+## Архитектура и неочевидное
+
+- **Стек:** Vite 8 + React 19 + TypeScript 7 (strict, `noUncheckedIndexedAccess`), `vite-plugin-pwa` (Workbox, `generateSW`). Rust/WASM сознательно не используется (см. дизайн).
+- **Папки по этапам** (чтобы параллельные агенты не пересекались): `src/audio` — аудиодвижок, `src/content` — модель контента, `src/ui` — UI-кит телефона, `src/app` — экраны и режимы, `src/platform` — особенности мобильных браузеров.
+- **Звук.** `src/audio/unlock.ts` держит единственный `AudioContext` и разблокирует его жестом на экране «Включить телефон» (обязательно для iOS). Аудиодвижок этапа 1 должен использовать этот же контекст. В тестах `AudioContext` заглушён в `src/test/setup.ts`.
+- **Детские жесты.** Зум, контекстное меню, выделение и pull-to-refresh отключены одновременно в `index.html` (viewport), `src/styles/global.css` и `src/platform/touchGuards.ts` (iOS игнорирует `user-scalable=no`). Реагировать на `pointerdown`, а не `click`; цели касания не меньше `--touch-min` (72px).
+- **Бесконечные CSS-анимации** обязательно отключать в `@media (prefers-reduced-motion: reduce)`: Playwright запускается с `reducedMotion: 'reduce'`, иначе не может дождаться «стабильного» элемента и тест виснет.
+- **Офлайн.** Workbox precache включает `mp3`/`png`/`svg`; новые ассеты класть в `public/`, тогда они автоматически попадают в кэш.
+- **Деплой.** `.github/workflows/ci.yml`: lint → typecheck → unit → e2e, затем деплой `dist/` на GitHub Pages с ветки `main`/`master`. Сайт живёт в подпапке `/<repo>/`, поэтому сборка берёт `BASE_PATH` из окружения. Пути к ассетам в коде строить от `import.meta.env.BASE_URL`, не от `/`.
+- **TS-конфиги:** `tsconfig.app.json` — `src`, `tsconfig.node.json` — конфиги Vite/Playwright, `tsconfig.e2e.json` — `e2e/` (нужен DOM для `page.evaluate`).
+
+## Голос (TTS)
+
+- Голос синтезируется **при разработке** скриптами в `scripts/` через Yandex SpeechKit API v3; ключ — `YANDEX_SPEECH_KIT_API_KEY` в `.env` (не коммитится, шаблон — `.env.example`). Готовые mp3 должны коммититься, чтобы сборке и CI ключ был не нужен.
+- Ведущий голос — `masha`, роль `friendly`.
+- SpeechKit читает отдельные буквы как их названия («м» → «эм»), поэтому отдельные звуки и слияния вырезаются из слов-носителей, синтезированных на скорости 0.5, и растягиваются `rubberband` в ffmpeg (`scripts/sound-lab.mjs`, `scripts/lib/segment.mjs`). Это временно: позже эти клипы будут записаны вручную и положены в `audio-overrides/`, ручные записи всегда важнее синтеза.
+- Озвучивать **звуки** букв, а не их названия, — главное педагогическое правило (подробно в дизайне).
+- Скриптам нужны Node 24 (`--env-file`) и ffmpeg с `rubberband` в PATH.

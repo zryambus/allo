@@ -1,0 +1,7 @@
+dist
+node_modules
+audio-samples
+playwright-report
+test-results
+public/audio
+package-lock.json
