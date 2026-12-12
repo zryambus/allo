@@ -24,7 +24,9 @@
 
 ---
 
-### Этап 0. Каркас и деплой
+### Этап 0. Каркас и деплой — ✅ готово
+
+Игра опубликована: https://zryambus.github.io/allo/ (репозиторий github.com/zryambus/allo, деплой из `main` через GitHub Actions).
 
 **Сделать:** Vite + React + TS, ESLint + Prettier, Vitest, Playwright (мобильные профили), `vite-plugin-pwa` (manifest, иконки-заглушки, `display: standalone`, portrait, precache). Мобильные настройки: viewport без зума, `touch-action`, `user-select`, `overscroll-behavior`, safe-area. CI (GitHub Actions): lint + test + build, деплой на GitHub Pages или Cloudflare Pages. Экран-заглушка с кнопкой «Включить телефон». Создать CLAUDE.md с командами.
 **Готово, когда:** приложение открывается по публичному HTTPS-адресу на телефоне, ставится на домашний экран и открывается без браузерных панелей; CI зелёный.

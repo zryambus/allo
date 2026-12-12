@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Перед работой над любым этапом прочитать:
 
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) — игровой процесс, педагогика чтения, технические решения и почему.
-- [docs/ROADMAP.md](docs/ROADMAP.md) — этапы 0–9, зависимости между ними, критерии готовности. Этап 0 (каркас) сделан.
+- [docs/ROADMAP.md](docs/ROADMAP.md) — этапы 0–9, зависимости между ними, критерии готовности. Этап 0 (каркас) сделан, игра опубликована на https://zryambus.github.io/allo/ (деплой при каждом пуше в `main`).
 
 ## Команды
 
