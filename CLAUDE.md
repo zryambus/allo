@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Перед работой над любым этапом прочитать:
 
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) — игровой процесс, педагогика чтения, технические решения и почему.
-- [docs/ROADMAP.md](docs/ROADMAP.md) — этапы 0–9, зависимости между ними, критерии готовности. Этап 0 (каркас) сделан, игра опубликована на https://zryambus.github.io/allo/ (деплой при каждом пуше в `main`).
+- [docs/ROADMAP.md](docs/ROADMAP.md) — этапы 0–9, зависимости между ними, критерии готовности. Сделаны этапы 0 (каркас) и 3 (UI-кит), игра опубликована на https://zryambus.github.io/allo/ (деплой при каждом пуше в `main`).
 
 ## Команды
 
@@ -23,6 +23,7 @@ npm test               # vitest (jsdom), unit-тесты src/**/*.test.ts(x)
 npx vitest run src/app/App.test.tsx   # один файл; -t "имя теста" — один тест
 npm run test:e2e       # Playwright против production-сборки, профили iphone (WebKit) и android (Chromium)
 npx playwright test -g "касанием" --project android   # один e2e-тест в одном профиле
+npx playwright test ui-kit --update-snapshots          # обновить эталонные скриншоты UI-кита после намеренных изменений вида
 npm run icons          # перерисовать PNG-иконки PWA из public/favicon.svg
 npm run audio:samples  # образцы голосов SpeechKit → audio-samples/ (нужен .env)
 npm run audio:lab      # прототип отдельных звуков и слияний → audio-samples/slow/ (нужен .env)
@@ -36,6 +37,10 @@ npm run audio:lab      # прототип отдельных звуков и с�
 - **Папки по этапам** (чтобы параллельные агенты не пересекались): `src/audio` — аудиодвижок, `src/content` — модель контента, `src/ui` — UI-кит телефона, `src/app` — экраны и режимы, `src/platform` — особенности мобильных браузеров.
 - **Звук.** `src/audio/unlock.ts` держит единственный `AudioContext` и разблокирует его жестом на экране «Включить телефон» (обязательно для iOS). Аудиодвижок этапа 1 должен использовать этот же контекст. В тестах `AudioContext` заглушён в `src/test/setup.ts`.
 - **Детские жесты.** Зум, контекстное меню, выделение и pull-to-refresh отключены одновременно в `index.html` (viewport), `src/styles/global.css` и `src/platform/touchGuards.ts` (iOS игнорирует `user-scalable=no`). Реагировать на `pointerdown`, а не `click`; цели касания не меньше `--touch-min` (72px).
+- **UI-кит (`src/ui`, импорт из `src/ui/index.ts`)** — только презентационные компоненты: состояние, логика режимов и звук живут в `src/app` / `src/audio`. Все кнопки нажимаются через `usePress` (срабатывает на `pointerdown`, держит своё состояние `pressed` вместо `:active`, клик с клавиатуры тоже работает). Состояния выражаются атрибутами `data-*` (`data-state`, `data-pressed`), стили — CSS-модули рядом с компонентом, общие токены — `src/ui/tokens.css`. Шрифт — Nunito (кириллица), подключается в точке входа.
+- **Галерея UI-кита** — вторая точка входа `ui.html` → `src/gallery` (в офлайн-кэш PWA не попадает). Новый компонент или состояние — добавить в галерею: по ней идут скриншот-тесты `e2e/ui-kit.spec.ts` и проверка «все кнопки ≥ 72px».
+- **Скриншот-эталоны** (`e2e/ui-kit.spec.ts-snapshots/*-win32.png`) сняты на Windows и сравниваются только локально: в CI `ignoreSnapshots` включён, потому что на Linux шрифты рисуются иначе.
+- **SVG в WebKit:** CSS `filter` на элементах внутри SVG в Safari не работает — использовать SVG-фильтры (`<filter>`), как силуэт в `Character`.
 - **Бесконечные CSS-анимации** обязательно отключать в `@media (prefers-reduced-motion: reduce)`: Playwright запускается с `reducedMotion: 'reduce'`, иначе не может дождаться «стабильного» элемента и тест виснет.
 - **Офлайн.** Workbox precache включает `mp3`/`png`/`svg`; новые ассеты класть в `public/`, тогда они автоматически попадают в кэш.
 - **Деплой.** `.github/workflows/ci.yml`: lint → typecheck → unit → e2e, затем деплой `dist/` на GitHub Pages с ветки `main`/`master`. Сайт живёт в подпапке `/<repo>/`, поэтому сборка берёт `BASE_PATH` из окружения. Пути к ассетам в коде строить от `import.meta.env.BASE_URL`, не от `/`.

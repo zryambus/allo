@@ -1,0 +1,24 @@
+/* Общие токены UI-кита. Подключаются один раз из точки входа (main.tsx, gallery). */
+:root {
+  --font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --bg: #ffe8a3;
+  --surface: #fff8e1;
+  --ink: #5a4a1e;
+  --ink-soft: #8a7a4e;
+
+  --green: #3fb950;
+  --green-dark: #2a9a3c;
+  --red: #f0524f;
+  --red-dark: #c73b38;
+  --key: #ffffff;
+  --key-shadow: #e2cf8f;
+  --hint: #ffb020;
+  --hint-glow: rgb(255 176 32 / 45%);
+
+  /* Минимальная цель касания для детского пальца. */
+  --touch-min: 72px;
+  --key-size: max(var(--touch-min), min(22vw, 96px));
+  --radius: 24px;
+  --press-depth: 6px;
+}

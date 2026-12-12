@@ -7,6 +7,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
+  // Эталонные скриншоты сняты на Windows; на Linux в CI шрифты рисуются иначе — сравниваем только локально.
+  ignoreSnapshots: !!process.env.CI,
+  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
   use: {
     baseURL: 'http://localhost:4173',
     trace: 'on-first-retry',

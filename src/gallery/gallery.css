@@ -1,0 +1,86 @@
+/* Страница разработчика: в отличие от игры, прокручивается. */
+html,
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: #f4efe2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.g-page {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.g-page > h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.g-section {
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.g-section h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.g-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.g-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.g-screen {
+  height: 720px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 8%);
+}
+
+.g-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14px;
+}
+
+.g-links a {
+  color: #3b6fd8;
+}
+
+/* Режим одного экрана: #only=<id> — экран на весь viewport (для скриншотов и проверки на телефоне). */
+.g-only {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}

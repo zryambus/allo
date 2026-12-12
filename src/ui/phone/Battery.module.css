@@ -1,0 +1,59 @@
+.battery {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  border: 3px solid var(--ink);
+  border-radius: 7px;
+  padding: 2px;
+}
+
+.battery::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 5px;
+  width: 4px;
+  height: 7px;
+  border-radius: 0 3px 3px 0;
+  background: var(--ink);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--green);
+  transition: width 400ms ease;
+}
+
+.battery[data-tone='mid'] .fill {
+  background: var(--hint);
+}
+
+.battery[data-tone='low'] .fill {
+  background: var(--red);
+}
+
+.battery[data-tone='low']:not([data-charging]) {
+  animation: low 1.2s ease-in-out infinite;
+}
+
+.bolt {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  color: var(--ink);
+}
+
+@keyframes low {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battery[data-tone='low']:not([data-charging]) {
+    animation: none;
+  }
+}

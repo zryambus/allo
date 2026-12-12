@@ -8,6 +8,10 @@ const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   base,
+  build: {
+    // Вторая страница — галерея UI-кита для разработки и скриншот-тестов (/ui.html).
+    rolldownOptions: { input: { main: 'index.html', gallery: 'ui.html' } },
+  },
   plugins: [
     react(),
     VitePWA({
@@ -34,6 +38,8 @@ export default defineConfig({
         // Игра должна целиком работать офлайн после первой загрузки, включая звуки.
         globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,woff2}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        // Галерея не нужна ребёнку офлайн.
+        globIgnores: ['**/ui.html', '**/gallery-*.{js,css}'],
       },
     }),
   ],

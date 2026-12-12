@@ -1,0 +1,6 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(var(--touch-min), 1fr));
+  gap: clamp(10px, 3vw, 18px);
+  padding-bottom: var(--press-depth);
+}

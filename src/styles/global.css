@@ -1,16 +1,5 @@
 :root {
-  --bg: #ffe8a3;
-  --green: #3fb950;
-  --green-dark: #2a9a3c;
-  --ink: #5a4a1e;
-  --touch-min: 72px;
-
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  font-family: var(--font);
   color: var(--ink);
   background: var(--bg);
 }

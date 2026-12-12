@@ -1,0 +1,72 @@
+.character {
+  display: block;
+  overflow: visible;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s infinite;
+}
+
+.mouthTalk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: talk 0.28s ease-in-out infinite alternate;
+}
+
+.paw {
+  transform-box: fill-box;
+  transform-origin: 30% 100%;
+  animation: wave 0.6s ease-in-out infinite alternate;
+}
+
+.character[data-mood='talking'] .body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bob 0.56s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.1;
+  }
+}
+
+@keyframes talk {
+  from {
+    scale: 1 0.35;
+  }
+  to {
+    scale: 1 1.15;
+  }
+}
+
+@keyframes wave {
+  from {
+    rotate: -18deg;
+  }
+  to {
+    rotate: 22deg;
+  }
+}
+
+@keyframes bob {
+  to {
+    translate: 0 -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyes,
+  .mouthTalk,
+  .paw,
+  .character[data-mood='talking'] .body {
+    animation: none;
+  }
+}

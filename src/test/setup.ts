@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest';
-import { vi } from 'vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach, vi } from 'vitest';
 
 // jsdom не умеет Web Audio — минимальная заглушка AudioContext для тестов.
 class FakeAudioParam {
@@ -31,3 +32,6 @@ class FakeAudioContext {
   createGain = () => new FakeGain();
 }
 vi.stubGlobal('AudioContext', FakeAudioContext);
+
+// Без globals: true Testing Library не чистит DOM сама.
+afterEach(() => cleanup());

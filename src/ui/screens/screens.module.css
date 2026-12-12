@@ -1,0 +1,149 @@
+.callBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vh, 32px);
+}
+
+.callActions {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  padding: 8px 0 var(--press-depth);
+}
+
+.caption {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(32px, 10vw, 48px);
+  letter-spacing: 0.06em;
+}
+
+.action {
+  display: flex;
+  justify-content: center;
+}
+
+/* Волны вокруг персонажа во время гудков. */
+.rings {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.rings > * {
+  grid-area: 1 / 1;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 6px solid rgb(255 255 255 / 70%);
+  animation: ring 2.4s ease-out infinite;
+  opacity: 0;
+}
+
+.ring:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+.ring:nth-child(3) {
+  animation-delay: 1.6s;
+}
+
+@keyframes ring {
+  from {
+    scale: 0.7;
+    opacity: 0.9;
+  }
+  to {
+    scale: 1.5;
+    opacity: 0;
+  }
+}
+
+.dots {
+  display: flex;
+  gap: 14px;
+}
+
+.dots span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.25;
+  animation: dot 1.2s ease-in-out infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dot {
+  30% {
+    opacity: 0.9;
+    translate: 0 -6px;
+  }
+}
+
+/* Имя звонящего по слогам. */
+.word {
+  display: flex;
+  align-items: center;
+  font-weight: 900;
+  font-size: clamp(48px, 15vw, 80px);
+  line-height: 1;
+}
+
+.wordPart {
+  display: flex;
+  align-items: center;
+}
+
+.hyphen {
+  opacity: 0.3;
+  padding: 0 4px;
+}
+
+.syllable {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  padding: 8px 10px;
+  min-height: var(--touch-min);
+  border-radius: 16px;
+  transition:
+    background 150ms,
+    color 150ms,
+    scale 150ms;
+}
+
+.syllable[data-active] {
+  background: #fff3d1;
+  color: #3b6fd8;
+  box-shadow: 0 0 0 5px var(--hint);
+  scale: 1.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .dots span {
+    animation: none;
+  }
+  .ring {
+    opacity: 0;
+  }
+  .dots span {
+    opacity: 0.5;
+  }
+}
