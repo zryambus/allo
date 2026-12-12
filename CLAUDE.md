@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Перед работой над любым этапом прочитать:
 
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) — игровой процесс, педагогика чтения, технические решения и почему.
-- [docs/ROADMAP.md](docs/ROADMAP.md) — этапы 0–9, зависимости между ними, критерии готовности. Сделаны этапы 0 (каркас) и 3 (UI-кит), игра опубликована на https://zryambus.github.io/allo/ (деплой при каждом пуше в `main`).
+- [docs/ROADMAP.md](docs/ROADMAP.md) — этапы 0–9, зависимости между ними, критерии готовности. Сделаны этапы 0 (каркас), 1 (аудиодвижок) и 3 (UI-кит), игра опубликована на https://zryambus.github.io/allo/ (деплой при каждом пуше в `main`).
 
 ## Команды
 
@@ -35,7 +35,9 @@ npm run audio:lab      # прототип отдельных звуков и с�
 
 - **Стек:** Vite 8 + React 19 + TypeScript 7 (strict, `noUncheckedIndexedAccess`), `vite-plugin-pwa` (Workbox, `generateSW`). Rust/WASM сознательно не используется (см. дизайн).
 - **Папки по этапам** (чтобы параллельные агенты не пересекались): `src/audio` — аудиодвижок, `src/content` — модель контента, `src/ui` — UI-кит телефона, `src/app` — экраны и режимы, `src/platform` — особенности мобильных браузеров.
-- **Звук.** `src/audio/unlock.ts` держит единственный `AudioContext` и разблокирует его жестом на экране «Включить телефон» (обязательно для iOS). Аудиодвижок этапа 1 должен использовать этот же контекст. В тестах `AudioContext` заглушён в `src/test/setup.ts`.
+- **Звук (`src/audio`, импорт из `src/audio/index.ts`).** Один `AudioEngine` на приложение (`getAudioEngine()` / хук `useAudio()`), один `AudioContext`. Всё проигрывается по id клипа: файлы `public/audio/<id>.mp3` либо синтезированные (`dtmf:0…9`, `fx:wrong`, `fx:chime`, `loop:ringback`, `loop:ringtone` — `synth.ts`). Каналы: `voice` — одна фраза за раз, новая прерывает старую; `fx` — короткие звуки, накладываются; `loop` — гудки/рингтон до `stop('loop')`. `play`/`playSequence`/`loop` возвращают промис `'ended' | 'interrupted' | 'missing'` — на это опираются автоматы режимов. Последовательности планируются по часам `AudioContext` (без зазоров), `onStep` даёт момент начала каждого клипа (караоке-подсветка). Отсутствующий клип не ломает игру (`missing`, в последовательности пропускается); без Web Audio движок молча работает в состоянии `unavailable`.
+- **Разблокировка звука.** `installAudioUnlock()` (в точках входа) возобновляет `AudioContext` при любом касании — iOS приостанавливает его при сворачивании и звонках — и включает `navigator.audioSession.type = 'playback'`, иначе на iPhone Web Audio молчит при беззвучном режиме. В unit-тестах Web Audio подменён `src/test/fakeAudio.ts` (время и окончание источников двигает тест).
+- **WebKit от Playwright под Windows не имеет Web Audio** — аудио-e2e там пропускаются (`test.skip`), в CI на Linux и в Safari на iPhone звук есть.
 - **Детские жесты.** Зум, контекстное меню, выделение и pull-to-refresh отключены одновременно в `index.html` (viewport), `src/styles/global.css` и `src/platform/touchGuards.ts` (iOS игнорирует `user-scalable=no`). Реагировать на `pointerdown`, а не `click`; цели касания не меньше `--touch-min` (72px).
 - **UI-кит (`src/ui`, импорт из `src/ui/index.ts`)** — только презентационные компоненты: состояние, логика режимов и звук живут в `src/app` / `src/audio`. Все кнопки нажимаются через `usePress` (срабатывает на `pointerdown`, держит своё состояние `pressed` вместо `:active`, клик с клавиатуры тоже работает). Состояния выражаются атрибутами `data-*` (`data-state`, `data-pressed`), стили — CSS-модули рядом с компонентом, общие токены — `src/ui/tokens.css`. Шрифт — Nunito (кириллица), подключается в точке входа.
 - **Галерея UI-кита** — вторая точка входа `ui.html` → `src/gallery` (в офлайн-кэш PWA не попадает). Новый компонент или состояние — добавить в галерею: по ней идут скриншот-тесты `e2e/ui-kit.spec.ts` и проверка «все кнопки ≥ 72px».

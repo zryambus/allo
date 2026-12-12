@@ -1,17 +1,19 @@
 import { useState } from 'react';
-import { unlockAudio } from '../audio/unlock';
+import { useAudio } from '../audio';
 import { PhoneIcon } from './PhoneIcon';
 
 type Power = 'off' | 'on';
 
 export function App() {
   const [power, setPower] = useState<Power>('off');
+  const audio = useAudio();
 
   const turnOn = () => {
     // Сначала меняем экран, звук догонит: ребёнок не должен ждать.
     setPower('on');
-    void unlockAudio().catch(() => {
-      /* без звука игра всё равно открывается; аудиодвижок повторит попытку при следующем касании */
+    // Разблокировка звука обязана идти из обработчика жеста (iOS). Если не вышло — повторится при следующем касании.
+    void audio.unlock().then((ok) => {
+      if (ok) void audio.play('fx:chime', { channel: 'fx' });
     });
   };
 

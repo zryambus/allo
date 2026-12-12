@@ -109,6 +109,7 @@
 ### Подводные камни мобильных браузеров
 
 - **iOS:** звук разблокируется только жестом пользователя. Первый экран — большая кнопка «Включить телефон», которая вызывает `AudioContext.resume()`.
+- **iOS:** Web Audio по умолчанию молчит, если на корпусе включён беззвучный режим. Включаем `navigator.audioSession.type = 'playback'` (Safari 17+), чтобы звук игры был слышен.
 - **iOS:** нет Vibration API и нет Fullscreen API на iPhone. Полноэкранный режим — только через «На экран Домой» (`display: standalone`).
 - Аудиоформат — **mp3** (поддерживается везде). Клипы короткие, их загружаем в буферы заранее.
 - `touch-action: manipulation`, `user-select: none`, `overscroll-behavior: none`, `viewport` с `user-scalable=no`, отключить `-webkit-touch-callout`.

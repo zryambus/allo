@@ -84,3 +84,45 @@ body {
   inset: 0;
   overflow: hidden;
 }
+
+.g-audio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.g-note {
+  margin: 0;
+  font-size: 14px;
+}
+
+.g-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.g-button {
+  min-width: 72px;
+  min-height: 72px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--key-shadow);
+}
+
+.g-button:active {
+  translate: 0 4px;
+  box-shadow: none;
+}
+
+.g-volume {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+}

@@ -17,6 +17,7 @@ import {
   SPECIES,
   SPECIES_NAMES,
 } from '../ui';
+import { AudioDemo } from './AudioDemo';
 import { HomeDemo } from './HomeDemo';
 
 // Все компоненты UI-кита во всех состояниях. Открывается по /ui.html.
@@ -72,6 +73,10 @@ export function Gallery() {
   return (
     <main className="g-page">
       <h1>Алло! — UI-кит</h1>
+
+      <Section id="audio" title="Звук (аудиодвижок)">
+        <AudioDemo />
+      </Section>
 
       <Section id="keys" title="Клавиша">
         <div className="g-row">
