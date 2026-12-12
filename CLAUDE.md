@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Перед работой над любым этапом прочитать:
 
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) — игровой процесс, педагогика чтения, технические решения и почему.
-- [docs/ROADMAP.md](docs/ROADMAP.md) — этапы 0–9, зависимости между ними, критерии готовности. Сделаны этапы 0 (каркас), 1 (аудиодвижок) и 3 (UI-кит), игра опубликована на https://zryambus.github.io/allo/ (деплой при каждом пуше в `main`).
+- [docs/ROADMAP.md](docs/ROADMAP.md) — этапы 0–9, зависимости между ними, критерии готовности. Сделаны этапы 0 (каркас), 1 (аудиодвижок), 2 (контент и озвучка) и 3 (UI-кит), игра опубликована на https://zryambus.github.io/allo/ (деплой при каждом пуше в `main`).
 
 ## Команды
 
@@ -26,7 +26,9 @@ npx playwright test -g "касанием" --project android   # один e2e-т�
 npx playwright test ui-kit --update-snapshots          # обновить эталонные скриншоты UI-кита после намеренных изменений вида
 npm run icons          # перерисовать PNG-иконки PWA из public/favicon.svg
 npm run audio:samples  # образцы голосов SpeechKit → audio-samples/ (нужен .env)
-npm run audio:lab      # прототип отдельных звуков и слияний → audio-samples/slow/ (нужен .env)
+npm run audio:build    # озвучка контента → public/audio/*.mp3 (нужны .env и ffmpeg; -- --dry, --force, --only=<префикс id>)
+npm run audio:script   # список ручных записей audio-overrides/README.md + audio-samples/listen.html для прослушивания
+npm run content:check  # пак валиден и у каждого клипа есть mp3 (запускается в начале build)
 ```
 
 Перед первым `test:e2e` нужно `npx playwright install chromium webkit`.
@@ -46,12 +48,13 @@ npm run audio:lab      # прототип отдельных звуков и с�
 - **Бесконечные CSS-анимации** обязательно отключать в `@media (prefers-reduced-motion: reduce)`: Playwright запускается с `reducedMotion: 'reduce'`, иначе не может дождаться «стабильного» элемента и тест виснет.
 - **Офлайн.** Workbox precache включает `mp3`/`png`/`svg`; новые ассеты класть в `public/`, тогда они автоматически попадают в кэш.
 - **Деплой.** `.github/workflows/ci.yml`: lint → typecheck → unit → e2e, затем деплой `dist/` на GitHub Pages с ветки `main`/`master`. Сайт живёт в подпапке `/<repo>/`, поэтому сборка берёт `BASE_PATH` из окружения. Пути к ассетам в коде строить от `import.meta.env.BASE_URL`, не от `/`.
-- **TS-конфиги:** `tsconfig.app.json` — `src`, `tsconfig.node.json` — конфиги Vite/Playwright, `tsconfig.e2e.json` — `e2e/` (нужен DOM для `page.evaluate`).
+- **Контент (`src/content`).** Всё, что говорится и показывается, — в JSON-паке `packs/ru.json`, проверяемом zod-схемой и `parsePack` (связи: слова из известных слогов, контакты → персонажи, разные первые цифры номеров). id клипов выводятся из контента (`clipId.*`: `digit-5`, `sound-m`, `blend-ma`, `syl-ma`, `word-mama`, `phrase-<ключ>`, `line-<контакт>-<вид>-<n>`), `buildManifest` даёт список клипов с голосом и способом получения. `schema.ts`/`clips.ts` не зависят от браузера и импортируются Node-скриптами напрямую (Node 24 исполняет TS), поэтому импорты в них — с расширением `.ts`. Изменил пак → `npm run audio:build` → закоммитить mp3 и `audio.lock.json`; тест `content.node.test.ts` и `content:check` падают, если озвучка отстала.
+- **TS-конфиги:** `tsconfig.app.json` — `src`, `tsconfig.node.json` — конфиги Vite/Playwright, `tsconfig.e2e.json` — `e2e/` (нужен DOM для `page.evaluate`), `tsconfig.scripts.json` — `scripts/*.ts` и `src/**/*.node.test.ts` (типы Node).
 
 ## Голос (TTS)
 
 - Голос синтезируется **при разработке** скриптами в `scripts/` через Yandex SpeechKit API v3; ключ — `YANDEX_SPEECH_KIT_API_KEY` в `.env` (не коммитится, шаблон — `.env.example`). Готовые mp3 должны коммититься, чтобы сборке и CI ключ был не нужен.
 - Ведущий голос — `masha`, роль `friendly`.
-- SpeechKit читает отдельные буквы как их названия («м» → «эм»), поэтому отдельные звуки и слияния вырезаются из слов-носителей, синтезированных на скорости 0.5, и растягиваются `rubberband` в ffmpeg (`scripts/sound-lab.mjs`, `scripts/lib/segment.mjs`). Это временно: позже эти клипы будут записаны вручную и положены в `audio-overrides/`, ручные записи всегда важнее синтеза.
+- SpeechKit читает отдельные буквы как их названия («м» → «эм»), поэтому отдельные звуки и слияния вырезаются из слов-носителей, синтезированных на скорости 0.5, и растягиваются `rubberband` в ffmpeg (`scripts/audio-build.ts`, разбивка по спектру — `scripts/lib/segment.mjs`). Если разбивка неправдоподобна, сборка падает с подсказкой — тогда границы задаются в паке полем `cut` (секунды в носителе: `consonant`, `vowel` на скорости 0.5, `syllable` на скорости 1). Сырые ответы SpeechKit кэшируются в `.tts-cache/`. Это временно: позже эти клипы будут записаны вручную и положены в `audio-overrides/`, ручные записи всегда важнее синтеза.
 - Озвучивать **звуки** букв, а не их названия, — главное педагогическое правило (подробно в дизайне).
 - Скриптам нужны Node 24 (`--env-file`) и ffmpeg с `rubberband` в PATH.

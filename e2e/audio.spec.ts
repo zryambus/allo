@@ -53,6 +53,19 @@ test.describe('с Web Audio', () => {
     await demo.getByRole('button', { name: 'Нет файла' }).tap();
     await expect(demo.getByText('nonexistent: missing')).toBeVisible();
   });
+
+  test('озвучка из контента загружается и играет', async ({ page }) => {
+    const demo = page.getByTestId('section-audio');
+    await demo.getByRole('button', { name: '5', exact: true }).tap();
+    await expect.poll(async () => (await probe(page)).state).toBe('running');
+    const results = await page.evaluate(() => {
+      const e = (
+        window as unknown as { __alloAudio: { play(id: string, options: { channel: string }): Promise<string> } }
+      ).__alloAudio;
+      return Promise.all(['sound-m', 'blend-ma', 'syl-ma', 'word-mama'].map((id) => e.play(id, { channel: 'fx' })));
+    });
+    expect(results).toEqual(['ended', 'ended', 'ended', 'ended']);
+  });
 });
 
 test('без Web Audio игра работает молча и без ошибок', async ({ page }) => {

@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "clips": {
+    "blend-au": {
+      "hash": "fce748985bd67c5a",
+      "source": "tts"
+    },
+    "blend-fa": {
+      "hash": "41f460b9ea4769b2",
+      "source": "tts"
+    },
+    "blend-ha": {
+      "hash": "c9d7551bead71ea8",
+      "source": "tts"
+    },
+    "blend-ia": {
+      "hash": "37bd3b0bb8e6b2dd",
+      "source": "tts"
+    },
+    "blend-la": {
+      "hash": "a4ab117ec6f60513",
+      "source": "tts"
+    },
+    "blend-li": {
+      "hash": "8fab19c0abaa4600",
+      "source": "tts"
+    },
+    "blend-ma": {
+      "hash": "4f59076f336624e5",
+      "source": "tts"
+    },
+    "blend-mi": {
+      "hash": "988d1abe4a451b2f",
+      "source": "tts"
+    },
+    "blend-mo": {
+      "hash": "d56b55b4c9818001",
+      "source": "tts"
+    },
+    "blend-mu": {
+      "hash": "d036bea176e3395e",
+      "source": "tts"
+    },
+    "blend-na": {
+      "hash": "cd64a7067e402d55",
+      "source": "tts"
+    },
+    "blend-no": {
+      "hash": "75b1cf6a4a7c8264",
+      "source": "tts"
+    },
+    "blend-sa": {
+      "hash": "82bdb71ebb8c8f3c",
+      "source": "tts"
+    },
+    "blend-sha": {
+      "hash": "f7aaa0be6cb9a8f9",
+      "source": "tts"
+    },
+    "blend-so": {
+      "hash": "7769768c8b0664bb",
+      "source": "tts"
+    },
+    "blend-su": {
+      "hash": "e5d75bcbf7ee2b83",
+      "source": "tts"
+    },
+    "blend-ua": {
+      "hash": "5b6444867b0b6ac2",
+      "source": "tts"
+    },
+    "blend-va": {
+      "hash": "ca76de958af73ef4",
+      "source": "tts"
+    },
+    "blend-za": {
+      "hash": "179eb326b8cfcfeb",
+      "source": "tts"
+    },
+    "blend-zha": {
+      "hash": "53367f9ed7910497",
+      "source": "tts"
+    },
+    "digit-0": {
+      "hash": "745c94eb0e49cad0",
+      "source": "tts"
+    },
+    "digit-1": {
+      "hash": "0b05ce69c774fe9a",
+      "source": "tts"
+    },
+    "digit-2": {
+      "hash": "06457b7c39414a5b",
+      "source": "tts"
+    },
+    "digit-3": {
+      "hash": "e32aa94855fa1570",
+      "source": "tts"
+    },
+    "digit-4": {
+      "hash": "5a3819ac6e69dc6d",
+      "source": "tts"
+    },
+    "digit-5": {
+      "hash": "cc65b803eade70fd",
+      "source": "tts"
+    },
+    "digit-6": {
+      "hash": "00db33411cb5600b",
+      "source": "tts"
+    },
+    "digit-7": {
+      "hash": "46bc3ca6c1ad8158",
+      "source": "tts"
+    },
+    "digit-8": {
+      "hash": "61b43a7bef522341",
+      "source": "tts"
+    },
+    "digit-9": {
+      "hash": "3e47234a91e66721",
+      "source": "tts"
+    },
+    "line-bear-action-1": {
+      "hash": "282f47c8043ca589",
+      "source": "tts"
+    },
+    "line-bear-goodbye-1": {
+      "hash": "9ee07c61ed9168c1",
+      "source": "tts"
+    },
+    "line-bear-goodbye-2": {
+      "hash": "30fa81f063895b88",
+      "source": "tts"
+    },
+    "line-bear-greeting-1": {
+      "hash": "b94aa0683d8d16d3",
+      "source": "tts"
+    },
+    "line-bear-greeting-2": {
+      "hash": "5fe368af7801cb19",
+      "source": "tts"
+    },
+    "line-bear-praise-1": {
+      "hash": "c418cbbe984d948e",
+      "source": "tts"
+    },
+    "line-bear-praise-2": {
+      "hash": "51a8e76b72f64ea0",
+      "source": "tts"
+    },
+    "line-bunny-action-1": {
+      "hash": "f5b1728a933c2ead",
+      "source": "tts"
+    },
+    "line-bunny-goodbye-1": {
+      "hash": "9d640ae496aa49fd",
+      "source": "tts"
+    },
+    "line-bunny-goodbye-2": {
+      "hash": "b13549de567c536f",
+      "source": "tts"
+    },
+    "line-bunny-greeting-1": {
+      "hash": "df6c679d0bf5a2ec",
+      "source": "tts"
+    },
+    "line-bunny-greeting-2": {
+      "hash": "192d7ab969a8d132",
+      "source": "tts"
+    },
+    "line-bunny-praise-1": {
+      "hash": "8e798368fe0fed99",
+      "source": "tts"
+    },
+    "line-bunny-praise-2": {
+      "hash": "887ba3bf3149dc63",
+      "source": "tts"
+    },
+    "line-cat-action-1": {
+      "hash": "cd224f175a26f8d2",
+      "source": "tts"
+    },
+    "line-cat-goodbye-1": {
+      "hash": "54ca48ec8faf6858",
+      "source": "tts"
+    },
+    "line-cat-goodbye-2": {
+      "hash": "6bfe79b5a688d4ce",
+      "source": "tts"
+    },
+    "line-cat-greeting-1": {
+      "hash": "d9480801ab30c050",
+      "source": "tts"
+    },
+    "line-cat-greeting-2": {
+      "hash": "45a7ba02e598a5b3",
+      "source": "tts"
+    },
+    "line-cat-praise-1": {
+      "hash": "6528fc0dfe8570ce",
+      "source": "tts"
+    },
+    "line-cat-praise-2": {
+      "hash": "28d13f75cc471312",
+      "source": "tts"
+    },
+    "line-dog-action-1": {
+      "hash": "f8fbc331259a292c",
+      "source": "tts"
+    },
+    "line-dog-goodbye-1": {
+      "hash": "bc2a120de6424049",
+      "source": "tts"
+    },
+    "line-dog-goodbye-2": {
+      "hash": "38c50eeb2ead878a",
+      "source": "tts"
+    },
+    "line-dog-greeting-1": {
+      "hash": "f911f17b8e93e08c",
+      "source": "tts"
+    },
+    "line-dog-greeting-2": {
+      "hash": "18bacf6925c3f242",
+      "source": "tts"
+    },
+    "line-dog-praise-1": {
+      "hash": "8b5ff824fd99df81",
+      "source": "tts"
+    },
+    "line-dog-praise-2": {
+      "hash": "55b86c660ed1194b",
+      "source": "tts"
+    },
+    "line-fox-action-1": {
+      "hash": "16474268294854f6",
+      "source": "tts"
+    },
+    "line-fox-goodbye-1": {
+      "hash": "a188890f89a23428",
+      "source": "tts"
+    },
+    "line-fox-goodbye-2": {
+      "hash": "26f00bb2cd472156",
+      "source": "tts"
+    },
+    "line-fox-greeting-1": {
+      "hash": "075438fd23346bfd",
+      "source": "tts"
+    },
+    "line-fox-greeting-2": {
+      "hash": "0796970ef4b26f9b",
+      "source": "tts"
+    },
+    "line-fox-praise-1": {
+      "hash": "1e8f5480e2a7813a",
+      "source": "tts"
+    },
+    "line-fox-praise-2": {
+      "hash": "1a2b2e76f2aaae5b",
+      "source": "tts"
+    },
+    "line-owl-action-1": {
+      "hash": "8f71d20235e57fbf",
+      "source": "tts"
+    },
+    "line-owl-goodbye-1": {
+      "hash": "5ba2215aa34f7b5b",
+      "source": "tts"
+    },
+    "line-owl-goodbye-2": {
+      "hash": "5070eb5c6213760b",
+      "source": "tts"
+    },
+    "line-owl-greeting-1": {
+      "hash": "0cf720ce7c7bca67",
+      "source": "tts"
+    },
+    "line-owl-greeting-2": {
+      "hash": "15531c43edd57f37",
+      "source": "tts"
+    },
+    "line-owl-praise-1": {
+      "hash": "ee9a00680a63265c",
+      "source": "tts"
+    },
+    "line-owl-praise-2": {
+      "hash": "4f4e8b4ad3c1f62a",
+      "source": "tts"
+    },
+    "phrase-answer": {
+      "hash": "9ab68873faa7119b",
+      "source": "tts"
+    },
+    "phrase-battery-empty": {
+      "hash": "8de79e62ea0259f3",
+      "source": "tts"
+    },
+    "phrase-battery-low": {
+      "hash": "92a6951bab99161f",
+      "source": "tts"
+    },
+    "phrase-call-bear": {
+      "hash": "7bf5feeadd1d5997",
+      "source": "tts"
+    },
+    "phrase-call-bunny": {
+      "hash": "1265dc52a5686301",
+      "source": "tts"
+    },
+    "phrase-call-cat": {
+      "hash": "87454e02cab0ba1b",
+      "source": "tts"
+    },
+    "phrase-call-dog": {
+      "hash": "2656d5bfe69962a2",
+      "source": "tts"
+    },
+    "phrase-call-fox": {
+      "hash": "b78edfb194fd7f63",
+      "source": "tts"
+    },
+    "phrase-call-owl": {
+      "hash": "2f7ab911e14c98da",
+      "source": "tts"
+    },
+    "phrase-dial-number": {
+      "hash": "a8608a906a5f5002",
+      "source": "tts"
+    },
+    "phrase-find-letter": {
+      "hash": "d46f868c92d77751",
+      "source": "tts"
+    },
+    "phrase-hello": {
+      "hash": "01570a8c6ffdfacd",
+      "source": "tts"
+    },
+    "phrase-lets-read": {
+      "hash": "86f40ac08613b2c8",
+      "source": "tts"
+    },
+    "phrase-listen": {
+      "hash": "20a59ce4c1c44b27",
+      "source": "tts"
+    },
+    "phrase-random-call": {
+      "hash": "9ffa7d4042ee9049",
+      "source": "tts"
+    },
+    "phrase-well-done": {
+      "hash": "48ae00c44320816f",
+      "source": "tts"
+    },
+    "phrase-who-calls": {
+      "hash": "e26617a00a283075",
+      "source": "tts"
+    },
+    "sound-a": {
+      "hash": "2017391a2d27ea7f",
+      "source": "tts"
+    },
+    "sound-f": {
+      "hash": "3bcb45815fa2261e",
+      "source": "tts"
+    },
+    "sound-h": {
+      "hash": "cb88da21e8e0edab",
+      "source": "tts"
+    },
+    "sound-i": {
+      "hash": "8418a412942cd237",
+      "source": "tts"
+    },
+    "sound-l": {
+      "hash": "15a9a1ead2e31da6",
+      "source": "tts"
+    },
+    "sound-m": {
+      "hash": "3562a24cd02a5172",
+      "source": "tts"
+    },
+    "sound-n": {
+      "hash": "f4f0e53342a667af",
+      "source": "tts"
+    },
+    "sound-o": {
+      "hash": "65f54ad9b67fd8e2",
+      "source": "tts"
+    },
+    "sound-s": {
+      "hash": "43bac9335114bcb2",
+      "source": "tts"
+    },
+    "sound-sh": {
+      "hash": "6bf97068aaa6702c",
+      "source": "tts"
+    },
+    "sound-u": {
+      "hash": "3a94a849300a739b",
+      "source": "tts"
+    },
+    "sound-v": {
+      "hash": "ec73c09bf4a24894",
+      "source": "tts"
+    },
+    "sound-y": {
+      "hash": "261a4287fdeac8f4",
+      "source": "tts"
+    },
+    "sound-z": {
+      "hash": "dd8c71cb72203aba",
+      "source": "tts"
+    },
+    "sound-zh": {
+      "hash": "35ddcc87262b68b8",
+      "source": "tts"
+    },
+    "syl-au": {
+      "hash": "eb4fcd3b8ff5fb19",
+      "source": "tts"
+    },
+    "syl-ba": {
+      "hash": "4c01ecc09f7bf8a4",
+      "source": "tts"
+    },
+    "syl-fa": {
+      "hash": "daa01cfb2070c371",
+      "source": "tts"
+    },
+    "syl-ha": {
+      "hash": "8c76d03cc747137d",
+      "source": "tts"
+    },
+    "syl-ia": {
+      "hash": "481b87e4bc5b79bf",
+      "source": "tts"
+    },
+    "syl-la": {
+      "hash": "d1540fbc6219808a",
+      "source": "tts"
+    },
+    "syl-li": {
+      "hash": "a5f18c143a9171c3",
+      "source": "tts"
+    },
+    "syl-ma": {
+      "hash": "2e6a320c52fd980c",
+      "source": "tts"
+    },
+    "syl-mi": {
+      "hash": "1204c893bdcd734b",
+      "source": "tts"
+    },
+    "syl-mo": {
+      "hash": "550f6dc2b128ef28",
+      "source": "tts"
+    },
+    "syl-mu": {
+      "hash": "33112210d28fb7be",
+      "source": "tts"
+    },
+    "syl-na": {
+      "hash": "e46ea3fa0e96d730",
+      "source": "tts"
+    },
+    "syl-no": {
+      "hash": "a173598f16246799",
+      "source": "tts"
+    },
+    "syl-pa": {
+      "hash": "d98379198122e410",
+      "source": "tts"
+    },
+    "syl-sa": {
+      "hash": "8c7827c70fc8f98c",
+      "source": "tts"
+    },
+    "syl-sha": {
+      "hash": "afa553d1b98d4eda",
+      "source": "tts"
+    },
+    "syl-so": {
+      "hash": "790b7b2c9dc7e6c6",
+      "source": "tts"
+    },
+    "syl-su": {
+      "hash": "436f67eb8857d41b",
+      "source": "tts"
+    },
+    "syl-ua": {
+      "hash": "c23e2a71aa2c7d3e",
+      "source": "tts"
+    },
+    "syl-va": {
+      "hash": "a3edb36baa36e351",
+      "source": "tts"
+    },
+    "syl-za": {
+      "hash": "abfcb0a0247d5084",
+      "source": "tts"
+    },
+    "syl-zha": {
+      "hash": "ea5fbb3d6f706c15",
+      "source": "tts"
+    },
+    "word-baba": {
+      "hash": "522507fefbcd7008",
+      "source": "tts"
+    },
+    "word-dom": {
+      "hash": "18ecb55bc6c641e2",
+      "source": "tts"
+    },
+    "word-kot": {
+      "hash": "ecbaa4e23505bd88",
+      "source": "tts"
+    },
+    "word-lapa": {
+      "hash": "9f2b4b000f70f57b",
+      "source": "tts"
+    },
+    "word-lisa": {
+      "hash": "74e2dcdef5334d34",
+      "source": "tts"
+    },
+    "word-mama": {
+      "hash": "7688be7820794db0",
+      "source": "tts"
+    },
+    "word-misha": {
+      "hash": "9b72652e7f5b7e8f",
+      "source": "tts"
+    },
+    "word-papa": {
+      "hash": "315c2ba49c17fb8f",
+      "source": "tts"
+    },
+    "word-sok": {
+      "hash": "8662647619eceac6",
+      "source": "tts"
+    },
+    "word-som": {
+      "hash": "8bbec3ea93eebe78",
+      "source": "tts"
+    },
+    "word-sova": {
+      "hash": "ea6ec70fcfb532be",
+      "source": "tts"
+    },
+    "word-vaza": {
+      "hash": "6816259e0234fa61",
+      "source": "tts"
+    }
+  }
+}
