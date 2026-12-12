@@ -2,8 +2,17 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AudioProvider, type AudioEngine, type PlayResult } from '../audio';
 import { clipId, pack } from '../content';
-import { PhoneScreen } from './PhoneScreen';
+import type { ComponentProps } from 'react';
+import { PhoneScreen as GamePhone } from './PhoneScreen';
 import type { Timing } from './call/useCallFlow';
+import { defaultSettings } from './parent/settings';
+import { loadProgress } from './progress';
+import { useProgress } from './useProgress';
+
+function PhoneScreen(props: Omit<ComponentProps<typeof GamePhone>, 'progress' | 'updateProgress'>) {
+  const save = useProgress();
+  return <GamePhone {...save} {...props} />;
+}
 
 const TIMING: Timing = { pauseHint: 4000, ringDelay: 100, ring: 1000, wait: 3000, silentLine: 0 };
 
@@ -157,5 +166,65 @@ describe('экран «Позвони по номеру»', () => {
       reading: { step: 0, streak: 1 },
       incoming: { step: 0, streak: 1 },
     });
+  });
+
+  it('доигрывает начатый разговор после разрядки и завершает сессию после отбоя', async () => {
+    const { engine } = fakeEngine();
+    const onSessionEnd = vi.fn();
+    const game = (battery: number) => (
+      <AudioProvider engine={engine}>
+        <PhoneScreen timing={TIMING} battery={battery} onSessionEnd={onSessionEnd} />
+      </AudioProvider>
+    );
+    const { rerender } = render(game(0.01));
+    const cat = pack.contacts.find((c) => c.id === 'cat')!;
+    press('Котик');
+    press(cat.number[0]!);
+    await advance(TIMING.ringDelay + TIMING.ring);
+    await flush();
+    expect(screen.getByRole('button', { name: 'Помахать' })).toBeVisible();
+    rerender(game(0));
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '0');
+    expect(onSessionEnd).not.toHaveBeenCalled();
+    press('Помахать');
+    await flush();
+    expect(onSessionEnd).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('button', { name: 'Котик' })).not.toBeInTheDocument();
+  });
+
+  it('применяет разрешённые режимы и фиксированную ступень без изменения автопрогресса', async () => {
+    localStorage.setItem('allo.progress.v1', JSON.stringify({ mode: 'letters' }));
+    const { engine } = fakeEngine();
+    render(
+      <AudioProvider engine={engine}>
+        <PhoneScreen settings={{ ...defaultSettings, letters: false, incoming: false, dialingStep: 1 }} />
+      </AudioProvider>,
+    );
+    await advance(180_001);
+    expect(screen.queryByRole('button', { name: 'Ответить' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /букв/i })).not.toBeInTheDocument();
+    const cat = pack.contacts.find((c) => c.id === 'cat')!;
+    press('Котик');
+    const length = pack.ladders.dialing[1]!.length;
+    for (const digit of cat.number.slice(0, length)) press(digit);
+    expect(screen.getByRole('button', { name: 'Положить трубку, Котик' })).toBeInTheDocument();
+    expect(loadProgress().dialing).toEqual({ step: 0, streak: 0 });
+  });
+
+  it('сохраняет подсказку и автослияние отдельно от показа образца', async () => {
+    localStorage.setItem('allo.progress.v1', JSON.stringify({ mode: 'letters', reading: { step: 1 } }));
+    const { engine } = fakeEngine();
+    render(
+      <AudioProvider engine={engine}>
+        <PhoneScreen readingTiming={{ pause: 50, silentLine: 0, slide: 1 }} />
+      </AudioProvider>,
+    );
+    const stats = () => loadProgress().syllables;
+    await flush();
+    expect(stats()).toEqual({});
+    await advance(50);
+    expect(stats()).toEqual({ АУ: { merged: 0, automatic: 0, hints: 1 } });
+    await advance(50);
+    expect(stats()).toEqual({ АУ: { merged: 0, automatic: 1, hints: 1 } });
   });
 });

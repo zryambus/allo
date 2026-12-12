@@ -71,6 +71,11 @@ button {
   height: 100%;
 }
 
+.empty-battery {
+  margin: auto;
+  scale: 3;
+}
+
 .hint {
   margin: 0;
   font-size: 1.25rem;

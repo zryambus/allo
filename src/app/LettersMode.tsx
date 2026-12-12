@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useAudio } from '../audio';
 import { pack } from '../content';
+import type { SyllableActivity } from './progress';
 import { BlendWord, Character, Keypad, PhoneFrame, type Species } from '../ui';
 import { itemsOf, type BlendState, type ReadingEnv } from './reading/machine';
 import { useReadingFlow, type ReadingTiming } from './reading/useReadingFlow';
@@ -14,16 +15,28 @@ export interface LettersModeProps {
   inCall: boolean;
   onBetweenItems?: () => boolean;
   onRead: (clean: boolean) => void;
+  onSyllableActivity?: (syllable: string, activity: SyllableActivity) => void;
   onCall: (contactId: string) => void;
   /** Переключатель режима для угла клавиатуры / низа экрана. */
   modeSwitch: ReactNode;
   timing?: ReadingTiming;
+  battery?: number;
 }
 
 /** Ступени до этой включительно — с образцом слияния (звуки, пары гласных, слоги). */
 const DEMO_UNTIL = 2;
 
-export function LettersMode({ step, inCall, onBetweenItems, onRead, onCall, modeSwitch, timing }: LettersModeProps) {
+export function LettersMode({
+  step,
+  inCall,
+  onBetweenItems,
+  onRead,
+  onSyllableActivity,
+  onCall,
+  modeSwitch,
+  timing,
+  battery,
+}: LettersModeProps) {
   const audio = useAudio();
   const ladder = pack.ladders.reading;
   const index = Math.min(step, ladder.length - 1);
@@ -32,6 +45,7 @@ export function LettersMode({ step, inCall, onBetweenItems, onRead, onCall, mode
     audio,
     env,
     onRead,
+    onSyllableActivity,
     onCall,
     onBetweenItems,
     inCall,
@@ -50,7 +64,7 @@ export function LettersMode({ step, inCall, onBetweenItems, onRead, onCall, mode
     const letters = itemsOf(env.step);
     const keys = [...letters, ...Array<null>(3 - (letters.length % 3 || 3) + 1).fill(null)];
     return (
-      <PhoneFrame>
+      <PhoneFrame battery={battery}>
         <div className={styles.middle} />
         <Keypad
           keys={keys}
@@ -64,7 +78,7 @@ export function LettersMode({ step, inCall, onBetweenItems, onRead, onCall, mode
   }
 
   return (
-    <PhoneFrame>
+    <PhoneFrame battery={battery}>
       <div className={styles.picture}>
         <WordPicture state={state} />
       </div>

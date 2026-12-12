@@ -1,6 +1,7 @@
 // Связывает автомат «Буквенного телефона» со звуком, таймерами и анимацией автослияния.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { AudioEngine } from '../../audio';
+import type { SyllableActivity } from '../progress';
 import {
   reduceReading,
   startItem,
@@ -26,6 +27,7 @@ export interface ReadingFlowOptions {
   env: ReadingEnv;
   onRead?: (clean: boolean) => void;
   onCall?: (contactId: string) => void;
+  onSyllableActivity?: (syllable: string, activity: SyllableActivity) => void;
   onBetweenItems?: () => boolean;
   inCall?: boolean;
   timing?: ReadingTiming;
@@ -36,6 +38,7 @@ export function useReadingFlow({
   env,
   onRead,
   onCall,
+  onSyllableActivity,
   onBetweenItems,
   inCall = false,
   timing = DEFAULT_READING_TIMING,
@@ -43,9 +46,9 @@ export function useReadingFlow({
   const [initial] = useState(() => startItem(env, 0));
   const [state, setState] = useState<ReadingState>(initial.state);
   const stateRef = useRef<ReadingState>(initial.state);
-  const latest = useRef({ audio, env, onRead, onCall, onBetweenItems, inCall, timing });
+  const latest = useRef({ audio, env, onRead, onCall, onSyllableActivity, onBetweenItems, inCall, timing });
   useLayoutEffect(() => {
-    latest.current = { audio, env, onRead, onCall, onBetweenItems, inCall, timing };
+    latest.current = { audio, env, onRead, onCall, onSyllableActivity, onBetweenItems, inCall, timing };
   });
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
   const [slide, setSlide] = useState<{ key: number; progress: number } | null>(null);
@@ -117,6 +120,9 @@ export function useReadingFlow({
           break;
         case 'read':
           onRead?.(effect.clean);
+          break;
+        case 'syllableActivity':
+          latest.current.onSyllableActivity?.(effect.syllable, effect.activity);
           break;
       }
     };

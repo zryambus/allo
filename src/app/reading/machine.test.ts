@@ -288,6 +288,7 @@ describe('слияние слога без образца', () => {
     const m = reduceReading(dragging, { type: 'merge' }, e);
     expect(m.state).toMatchObject({ stage: 'say' });
     expect(lines(m.effects)).toEqual([['syl-ma']]);
+    expect(m.effects).toContainEqual({ kind: 'syllableActivity', syllable: 'МА', activity: 'merged' });
 
     const p = end(m.state, e);
     expect(p.state).toMatchObject({ stage: 'praise', merged: 1 });
@@ -323,11 +324,12 @@ describe('слияние слога без образца', () => {
     const s = ready(e);
     const first = reduceReading(s, { type: 'pause' }, e);
     expect(first.state).toMatchObject({ stage: 'ready', hint: true, pauses: 1, usedHelp: false });
-    expect(first.effects).toEqual([]);
+    expect(first.effects).toContainEqual({ kind: 'syllableActivity', syllable: 'МА', activity: 'hints' });
 
     const second = reduceReading(first.state, { type: 'pause' }, e);
     expect(second.state).toMatchObject({ stage: 'auto', usedHelp: true, hint: false });
     expect(lines(second.effects)).toEqual([['blend-ma']]);
+    expect(second.effects).toContainEqual({ kind: 'syllableActivity', syllable: 'МА', activity: 'automatic' });
 
     const say = end(second.state, e);
     expect(say.state).toMatchObject({ stage: 'say' });
@@ -337,6 +339,14 @@ describe('слияние слога без образца', () => {
     const next = end(praise.state, e);
     expect(reads(next.effects)).toEqual([{ kind: 'read', clean: false }]);
     expect(next.state).toMatchObject({ usedHelp: false, pauses: 0 });
+  });
+
+  it('учебный образец не записывает подсказку или автоматическое чтение', () => {
+    const e = syllables(['МА'], true);
+    const demo = end(startItem(e, 0).state, e);
+    expect(demo.effects.some((effect) => effect.kind === 'syllableActivity')).toBe(false);
+    const clearSyllable = end(demo.state, e);
+    expect(clearSyllable.effects.some((effect) => effect.kind === 'syllableActivity')).toBe(false);
   });
 
   it('автослияние у слога без протяжного клипа идёт с пустой репликой', () => {

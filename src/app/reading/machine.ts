@@ -6,6 +6,7 @@
 // звучит протяжное слияние, затем чёткий слог; после всех слогов — слово целиком и, если это имя
 // контакта, звонок ему. На первых ступенях игра сначала сама показывает образец.
 import { clipId, type Pack, type ReadingStep } from '../../content';
+import type { SyllableActivity } from '../progress';
 
 export interface ReadingEnv {
   pack: Pack;
@@ -84,7 +85,8 @@ export type ReadingEffect =
   | { kind: 'line'; clips: Clips; seq: number }
   | { kind: 'call'; contactId: string }
   /** Задание выполнено: clean — без подсказок и автослияния. */
-  | { kind: 'read'; clean: boolean };
+  | { kind: 'read'; clean: boolean }
+  | { kind: 'syllableActivity'; syllable: string; activity: SyllableActivity };
 
 export interface ReadingResult {
   state: ReadingState;
@@ -240,11 +242,29 @@ function reduceBlend(state: BlendState, event: ReadingEvent, env: ReadingEnv): R
       return { state: { ...state, stage: 'ready' }, effects: [{ kind: 'stopVoice' }] };
     case 'merge':
       if ((state.stage !== 'dragging' && state.stage !== 'ready') || !active) return same(state);
-      return step('say', syllableClip(env, active));
+      return {
+        ...step('say', syllableClip(env, active)),
+        effects: [
+          { kind: 'syllableActivity', syllable: active, activity: 'merged' },
+          line(state.seq + 1, syllableClip(env, active)),
+        ],
+      };
     case 'pause': {
       if (state.stage !== 'ready') return same(state);
-      if (state.pauses === 0) return same({ ...state, hint: true, pauses: 1 });
-      return slideHelped(slide('auto'));
+      if (state.pauses === 0) {
+        return {
+          state: { ...state, hint: true, pauses: 1 },
+          effects: [
+            { kind: 'syllableActivity', syllable: active!, activity: 'hints' },
+            { kind: 'say', clip: clipId.sound(active!) },
+          ],
+        };
+      }
+      const automatic = slideHelped(slide('auto'));
+      return {
+        ...automatic,
+        effects: [{ kind: 'syllableActivity', syllable: active!, activity: 'automatic' }, ...automatic.effects],
+      };
     }
     case 'lineEnded': {
       if (event.seq !== state.seq) return same(state);

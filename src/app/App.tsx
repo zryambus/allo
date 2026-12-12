@@ -1,15 +1,47 @@
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useAudio } from '../audio';
+import { clipId } from '../content';
+import { Battery, PhoneFrame } from '../ui';
+import { ParentLock } from './parent/ParentLock';
+import { ParentPanel } from './parent/ParentPanel';
+import { chargeAt, loadSessionStart, saveSessionStart, useSessionCharge } from './parent/session';
+import { loadSettings, saveSettings } from './parent/settings';
 import { PhoneIcon } from './PhoneIcon';
 import { PhoneScreen } from './PhoneScreen';
+import { initialProgress } from './progress';
+import { useProgress } from './useProgress';
 
-type Power = 'off' | 'on';
+type Power = 'off' | 'on' | 'empty';
 
 export function App() {
-  const [power, setPower] = useState<Power>('off');
   const audio = useAudio();
+  const [settings, setSettings] = useState(() => loadSettings());
+  const [startedAt, setStartedAt] = useState(loadSessionStart);
+  const [power, setPower] = useState<Power>(() =>
+    startedAt !== null && settings.minutes !== null && !chargeAt(startedAt, settings.minutes, Date.now())
+      ? 'empty'
+      : 'off',
+  );
+  const [adult, setAdult] = useState(false);
+  const { progress, updateProgress } = useProgress();
+  const charge = useSessionCharge(startedAt, settings.minutes);
 
-  const turnOn = () => {
+  useLayoutEffect(() => audio.setVolume(settings.volume), [audio, settings.volume]);
+  useEffect(() => saveSettings(settings), [settings]);
+  useEffect(() => {
+    if (power === 'empty') void audio.play(clipId.phrase('battery-empty'), { channel: 'voice' });
+  }, [audio, power]);
+
+  const turnOn = (newSession = false) => {
+    const now = Date.now();
+    const start = newSession ? now : (startedAt ?? now);
+    setStartedAt(start);
+    saveSessionStart(start);
+    setAdult(false);
+    if (settings.minutes !== null && !chargeAt(start, settings.minutes, now)) {
+      setPower('empty');
+      return;
+    }
     // Сначала меняем экран, звук догонит: ребёнок не должен ждать.
     setPower('on');
     // Разблокировка звука обязана идти из обработчика жеста (iOS). Если не вышло — повторится при следующем касании.
@@ -18,21 +50,57 @@ export function App() {
     });
   };
 
-  if (power === 'off') {
+  if (adult) {
     return (
-      <main className="screen screen--off">
-        {/* Подпись — для взрослого; ребёнку достаточно большой зелёной кнопки. */}
-        <button type="button" className="power-button" onPointerDown={turnOn} aria-label="Включить телефон">
-          <PhoneIcon />
-        </button>
-        <p className="hint">Включить телефон</p>
-      </main>
+      <ParentPanel
+        settings={settings}
+        progress={progress}
+        onSettings={setSettings}
+        onClose={() => {
+          if (power === 'on' && charge === 0) setPower('empty');
+          setAdult(false);
+        }}
+        onReset={() => updateProgress(initialProgress)}
+        onNewSession={() => turnOn(true)}
+      />
     );
   }
 
   return (
-    <main className="phone" data-testid="phone-on">
-      <PhoneScreen />
-    </main>
+    <>
+      {power === 'off' ? (
+        <main className="screen screen--off">
+          {/* Подпись — для взрослого; ребёнку достаточно большой зелёной кнопки. */}
+          <button type="button" className="power-button" onPointerDown={() => turnOn()} aria-label="Включить телефон">
+            <PhoneIcon />
+          </button>
+          <p className="hint">Включить телефон</p>
+        </main>
+      ) : power === 'empty' ? (
+        <main className="phone">
+          <PhoneFrame>
+            <div className="empty-battery" role="img" aria-label="Телефон разрядился">
+              <Battery level={0} />
+            </div>
+          </PhoneFrame>
+        </main>
+      ) : (
+        <main className="phone" data-testid="phone-on">
+          <PhoneScreen
+            settings={settings}
+            progress={progress}
+            updateProgress={updateProgress}
+            battery={charge}
+            onSessionEnd={() => setPower('empty')}
+          />
+        </main>
+      )}
+      <ParentLock
+        onUnlock={() => {
+          audio.stopAll();
+          setAdult(true);
+        }}
+      />
+    </>
   );
 }
