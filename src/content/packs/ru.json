@@ -1,6 +1,9 @@
 {
   "lang": "ru",
-  "narrator": { "name": "masha", "role": "friendly" },
+  "narrator": {
+    "name": "masha",
+    "role": "friendly"
+  },
   "digits": {
     "0": "ноль",
     "1": "один",
@@ -14,88 +17,350 @@
     "9": "девять"
   },
   "letters": [
-    { "char": "А", "lang": "ru", "kind": "vowel" },
-    { "char": "О", "lang": "ru", "kind": "vowel" },
-    { "char": "У", "lang": "ru", "kind": "vowel" },
-    { "char": "И", "lang": "ru", "kind": "vowel" },
-    { "char": "Ы", "lang": "ru", "kind": "vowel" },
-    { "char": "М", "lang": "ru", "kind": "continuant", "soundFrom": "МА" },
-    { "char": "Н", "lang": "ru", "kind": "continuant", "soundFrom": "НА" },
-    { "char": "Л", "lang": "ru", "kind": "continuant", "soundFrom": "ЛА" },
-    { "char": "С", "lang": "ru", "kind": "continuant", "soundFrom": "СА" },
-    { "char": "Ш", "lang": "ru", "kind": "continuant", "soundFrom": "ША" },
-    { "char": "В", "lang": "ru", "kind": "continuant", "soundFrom": "ВА" },
-    { "char": "З", "lang": "ru", "kind": "continuant", "soundFrom": "ЗА" },
-    { "char": "Ж", "lang": "ru", "kind": "continuant", "soundFrom": "ЖА" },
-    { "char": "Ф", "lang": "ru", "kind": "continuant", "soundFrom": "ФА" },
-    { "char": "Х", "lang": "ru", "kind": "continuant", "soundFrom": "ХА" },
-    { "char": "П", "lang": "ru", "kind": "plosive" },
-    { "char": "Б", "lang": "ru", "kind": "plosive" },
-    { "char": "Т", "lang": "ru", "kind": "plosive" },
-    { "char": "Д", "lang": "ru", "kind": "plosive" },
-    { "char": "К", "lang": "ru", "kind": "plosive" }
+    {
+      "char": "А",
+      "lang": "ru",
+      "kind": "vowel"
+    },
+    {
+      "char": "О",
+      "lang": "ru",
+      "kind": "vowel"
+    },
+    {
+      "char": "У",
+      "lang": "ru",
+      "kind": "vowel"
+    },
+    {
+      "char": "И",
+      "lang": "ru",
+      "kind": "vowel"
+    },
+    {
+      "char": "Ы",
+      "lang": "ru",
+      "kind": "vowel"
+    },
+    {
+      "char": "М",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "МА"
+    },
+    {
+      "char": "Н",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "НА"
+    },
+    {
+      "char": "Л",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "ЛА"
+    },
+    {
+      "char": "С",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "СА"
+    },
+    {
+      "char": "Ш",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "ША"
+    },
+    {
+      "char": "В",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "ВА"
+    },
+    {
+      "char": "З",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "ЗА"
+    },
+    {
+      "char": "Ж",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "ЖА"
+    },
+    {
+      "char": "Ф",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "ФА"
+    },
+    {
+      "char": "Х",
+      "lang": "ru",
+      "kind": "continuant",
+      "soundFrom": "ХА"
+    },
+    {
+      "char": "П",
+      "lang": "ru",
+      "kind": "plosive"
+    },
+    {
+      "char": "Б",
+      "lang": "ru",
+      "kind": "plosive"
+    },
+    {
+      "char": "Т",
+      "lang": "ru",
+      "kind": "plosive"
+    },
+    {
+      "char": "Д",
+      "lang": "ru",
+      "kind": "plosive"
+    },
+    {
+      "char": "К",
+      "lang": "ru",
+      "kind": "plosive"
+    }
   ],
   "syllables": [
-    { "text": "АУ", "lang": "ru", "carrier": "ау", "blend": true },
-    { "text": "УА", "lang": "ru", "carrier": "уа", "blend": true },
-    { "text": "ИА", "lang": "ru", "carrier": "иа", "blend": true },
-    { "text": "МА", "lang": "ru", "carrier": "мама", "blend": true },
-    { "text": "МО", "lang": "ru", "carrier": "мост", "blend": true },
-    { "text": "МУ", "lang": "ru", "carrier": "мусор", "blend": true },
-    { "text": "МИ", "lang": "ru", "carrier": "мишка", "blend": true },
+    {
+      "text": "АУ",
+      "lang": "ru",
+      "carrier": "ау",
+      "blend": true
+    },
+    {
+      "text": "УА",
+      "lang": "ru",
+      "carrier": "уа",
+      "blend": true
+    },
+    {
+      "text": "ИА",
+      "lang": "ru",
+      "carrier": "иа",
+      "blend": true
+    },
+    {
+      "text": "МА",
+      "lang": "ru",
+      "carrier": "мама",
+      "blend": true
+    },
+    {
+      "text": "МО",
+      "lang": "ru",
+      "carrier": "мост",
+      "blend": true
+    },
+    {
+      "text": "МУ",
+      "lang": "ru",
+      "carrier": "мусор",
+      "blend": true
+    },
+    {
+      "text": "МИ",
+      "lang": "ru",
+      "carrier": "мишка",
+      "blend": true
+    },
     {
       "text": "НА",
       "lang": "ru",
       "carrier": "нам",
       "blend": true,
-      "cut": { "consonant": [0.44, 0.6], "vowel": [0.6, 0.97] }
+      "cut": {
+        "consonant": [0.44, 0.6],
+        "vowel": [0.6, 0.97]
+      }
     },
-    { "text": "НО", "lang": "ru", "carrier": "нос", "blend": true },
+    {
+      "text": "НО",
+      "lang": "ru",
+      "carrier": "нос",
+      "blend": true
+    },
     {
       "text": "ЛА",
       "lang": "ru",
       "carrier": "лапа",
       "blend": true,
-      "cut": { "consonant": [0.45, 0.72], "vowel": [0.72, 1.04] }
+      "cut": {
+        "consonant": [0.45, 0.72],
+        "vowel": [0.72, 1.04]
+      }
     },
     {
       "text": "ЛИ",
       "lang": "ru",
       "carrier": "липа",
       "blend": true,
-      "cut": { "consonant": [0.45, 0.68], "vowel": [0.68, 1.02], "syllable": [0.26, 0.53] }
+      "cut": {
+        "consonant": [0.45, 0.68],
+        "vowel": [0.68, 1.02],
+        "syllable": [0.26, 0.53]
+      }
     },
-    { "text": "СА", "lang": "ru", "carrier": "сам", "blend": true },
-    { "text": "СО", "lang": "ru", "carrier": "сок", "blend": true },
-    { "text": "СУ", "lang": "ru", "carrier": "суп", "blend": true },
-    { "text": "ША", "lang": "ru", "carrier": "шар", "blend": true },
-    { "text": "ВА", "lang": "ru", "carrier": "вата", "blend": true },
+    {
+      "text": "СА",
+      "lang": "ru",
+      "carrier": "сам",
+      "blend": true
+    },
+    {
+      "text": "СО",
+      "lang": "ru",
+      "carrier": "сок",
+      "blend": true
+    },
+    {
+      "text": "СУ",
+      "lang": "ru",
+      "carrier": "суп",
+      "blend": true
+    },
+    {
+      "text": "ША",
+      "lang": "ru",
+      "carrier": "шар",
+      "blend": true
+    },
+    {
+      "text": "ВА",
+      "lang": "ru",
+      "carrier": "вата",
+      "blend": true
+    },
     {
       "text": "ЗА",
       "lang": "ru",
       "carrier": "зал",
       "blend": true,
-      "cut": { "consonant": [0.45, 0.78], "vowel": [0.78, 1.09], "syllable": [0.25, 0.56] }
+      "cut": {
+        "consonant": [0.45, 0.78],
+        "vowel": [0.78, 1.09],
+        "syllable": [0.25, 0.56]
+      }
     },
-    { "text": "ЖА", "lang": "ru", "carrier": "жаба", "blend": true },
-    { "text": "ФА", "lang": "ru", "carrier": "фабрика", "blend": true },
-    { "text": "ХА", "lang": "ru", "carrier": "хата", "blend": true },
-    { "text": "ПА", "lang": "ru", "carrier": "папа", "blend": false },
-    { "text": "БА", "lang": "ru", "carrier": "баба", "blend": false }
+    {
+      "text": "ЖА",
+      "lang": "ru",
+      "carrier": "жаба",
+      "blend": true
+    },
+    {
+      "text": "ФА",
+      "lang": "ru",
+      "carrier": "фабрика",
+      "blend": true
+    },
+    {
+      "text": "ХА",
+      "lang": "ru",
+      "carrier": "хата",
+      "blend": true
+    },
+    {
+      "text": "ПА",
+      "lang": "ru",
+      "carrier": "папа",
+      "blend": false
+    },
+    {
+      "text": "БА",
+      "lang": "ru",
+      "carrier": "баба",
+      "blend": false
+    }
   ],
   "words": [
-    { "text": "МАМА", "lang": "ru", "syllables": ["МА", "МА"], "stress": 0, "tts": "м+ама" },
-    { "text": "ПАПА", "lang": "ru", "syllables": ["ПА", "ПА"], "stress": 0, "tts": "п+апа" },
-    { "text": "БАБА", "lang": "ru", "syllables": ["БА", "БА"], "stress": 0, "tts": "б+аба" },
-    { "text": "ЛИСА", "lang": "ru", "syllables": ["ЛИ", "СА"], "stress": 1, "tts": "лис+а" },
-    { "text": "СОВА", "lang": "ru", "syllables": ["СО", "ВА"], "stress": 1, "tts": "сов+а" },
-    { "text": "ВАЗА", "lang": "ru", "syllables": ["ВА", "ЗА"], "stress": 0, "tts": "в+аза" },
-    { "text": "ЛАПА", "lang": "ru", "syllables": ["ЛА", "ПА"], "stress": 0, "tts": "л+апа" },
-    { "text": "МИША", "lang": "ru", "syllables": ["МИ", "ША"], "stress": 0, "tts": "м+иша" },
-    { "text": "КОТ", "lang": "ru", "syllables": ["КОТ"], "stress": 0 },
-    { "text": "ДОМ", "lang": "ru", "syllables": ["ДОМ"], "stress": 0 },
-    { "text": "СОК", "lang": "ru", "syllables": ["СОК"], "stress": 0 },
-    { "text": "СОМ", "lang": "ru", "syllables": ["СОМ"], "stress": 0 }
+    {
+      "text": "МАМА",
+      "lang": "ru",
+      "syllables": ["МА", "МА"],
+      "stress": 0,
+      "tts": "м+ама"
+    },
+    {
+      "text": "ПАПА",
+      "lang": "ru",
+      "syllables": ["ПА", "ПА"],
+      "stress": 0,
+      "tts": "п+апа"
+    },
+    {
+      "text": "БАБА",
+      "lang": "ru",
+      "syllables": ["БА", "БА"],
+      "stress": 0,
+      "tts": "б+аба"
+    },
+    {
+      "text": "ЛИСА",
+      "lang": "ru",
+      "syllables": ["ЛИ", "СА"],
+      "stress": 1,
+      "tts": "лис+а"
+    },
+    {
+      "text": "СОВА",
+      "lang": "ru",
+      "syllables": ["СО", "ВА"],
+      "stress": 1,
+      "tts": "сов+а"
+    },
+    {
+      "text": "ВАЗА",
+      "lang": "ru",
+      "syllables": ["ВА", "ЗА"],
+      "stress": 0,
+      "tts": "в+аза"
+    },
+    {
+      "text": "ЛАПА",
+      "lang": "ru",
+      "syllables": ["ЛА", "ПА"],
+      "stress": 0,
+      "tts": "л+апа"
+    },
+    {
+      "text": "МИША",
+      "lang": "ru",
+      "syllables": ["МИ", "ША"],
+      "stress": 0,
+      "tts": "м+иша"
+    },
+    {
+      "text": "КОТ",
+      "lang": "ru",
+      "syllables": ["КОТ"],
+      "stress": 0
+    },
+    {
+      "text": "ДОМ",
+      "lang": "ru",
+      "syllables": ["ДОМ"],
+      "stress": 0
+    },
+    {
+      "text": "СОК",
+      "lang": "ru",
+      "syllables": ["СОК"],
+      "stress": 0
+    },
+    {
+      "text": "СОМ",
+      "lang": "ru",
+      "syllables": ["СОМ"],
+      "stress": 0
+    }
   ],
   "characters": [
     {
@@ -103,42 +368,64 @@
       "species": "cat",
       "name": "Котик",
       "nameGenitive": "Котика",
-      "voice": { "name": "masha", "role": "friendly", "pitchShift": 150 }
+      "voice": {
+        "name": "masha",
+        "role": "friendly",
+        "pitchShift": 150
+      }
     },
     {
       "id": "dog",
       "species": "dog",
       "name": "Собачка",
       "nameGenitive": "Собачки",
-      "voice": { "name": "dasha", "role": "friendly" }
+      "voice": {
+        "name": "dasha",
+        "role": "friendly"
+      }
     },
     {
       "id": "bear",
       "species": "bear",
       "name": "Мишка",
       "nameGenitive": "Мишки",
-      "voice": { "name": "ermil", "role": "good", "pitchShift": -60 }
+      "voice": {
+        "name": "ermil",
+        "role": "good",
+        "pitchShift": -60
+      }
     },
     {
       "id": "fox",
       "species": "fox",
       "name": "Лиса",
       "nameGenitive": "Лисы",
-      "voice": { "name": "jane", "role": "good" }
+      "voice": {
+        "name": "jane",
+        "role": "good"
+      }
     },
     {
       "id": "owl",
       "species": "owl",
       "name": "Сова",
       "nameGenitive": "Совы",
-      "voice": { "name": "marina", "role": "friendly", "speed": 0.9 }
+      "voice": {
+        "name": "marina",
+        "role": "friendly",
+        "speed": 0.9
+      }
     },
     {
       "id": "bunny",
       "species": "bunny",
       "name": "Зайка",
       "nameGenitive": "Зайки",
-      "voice": { "name": "lera", "role": "friendly", "pitchShift": 120 }
+      "voice": {
+        "name": "lera",
+        "role": "friendly",
+        "pitchShift": 120
+      }
     }
   ],
   "contacts": [
@@ -149,7 +436,10 @@
       "word": "КОТ",
       "lines": {
         "greeting": ["Мяу! Привет! Это Котик!", "Мур-мур! Как хорошо, что ты звонишь!"],
-        "action": { "kind": "wave", "prompt": "Помаши мне лапкой!" },
+        "action": {
+          "kind": "wave",
+          "prompt": "Помаши мне лапкой!"
+        },
         "praise": ["Ой, как здорово!", "Ура! Я тоже машу!"],
         "goodbye": ["Пока-пока! Звони ещё!", "Мяу! До свидания!"]
       }
@@ -160,7 +450,10 @@
       "number": "28461",
       "lines": {
         "greeting": ["Гав-гав! Привет! Это Собачка!", "Гав! Как хорошо, что ты звонишь!"],
-        "action": { "kind": "tap", "prompt": "Погладь меня! Нажми на меня!" },
+        "action": {
+          "kind": "tap",
+          "prompt": "Погладь меня! Нажми на меня!"
+        },
         "praise": ["Гав! Щекотно!", "Ура! Спасибо!"],
         "goodbye": ["Гав-гав! Пока!", "Звони ещё, я буду ждать!"]
       }
@@ -172,7 +465,10 @@
       "word": "МИША",
       "lines": {
         "greeting": ["Привет! Это Мишка!", "Ой, кто это звонит? Привет-привет!"],
-        "action": { "kind": "wave", "prompt": "Помаши мне лапой!" },
+        "action": {
+          "kind": "wave",
+          "prompt": "Помаши мне лапой!"
+        },
         "praise": ["Вот это да! Молодец!", "Ура!"],
         "goodbye": ["Пока! Пойду есть мёд!", "До свидания! Звони ещё!"]
       }
@@ -184,7 +480,10 @@
       "word": "ЛИСА",
       "lines": {
         "greeting": ["Привет! Это Лиса!", "Ой, привет! Как хорошо, что ты звонишь!"],
-        "action": { "kind": "tap", "prompt": "Нажми на меня!" },
+        "action": {
+          "kind": "tap",
+          "prompt": "Нажми на меня!"
+        },
         "praise": ["Хи-хи! Щекотно!", "Здорово!"],
         "goodbye": ["Пока-пока!", "До встречи!"]
       }
@@ -196,7 +495,10 @@
       "word": "СОВА",
       "lines": {
         "greeting": ["Угу! Привет! Это Сова!", "Угу-угу! Кто это звонит? Привет!"],
-        "action": { "kind": "wave", "prompt": "Помаши мне крылышком!" },
+        "action": {
+          "kind": "wave",
+          "prompt": "Помаши мне крылышком!"
+        },
         "praise": ["Угу! Молодец!", "Как красиво!"],
         "goodbye": ["Угу! Пока!", "Спокойной ночи... Ой, то есть до свидания!"]
       }
@@ -207,7 +509,10 @@
       "number": "60738",
       "lines": {
         "greeting": ["Привет! Это Зайка!", "Прыг-скок! Привет-привет!"],
-        "action": { "kind": "wave", "prompt": "Помаши мне лапкой!" },
+        "action": {
+          "kind": "wave",
+          "prompt": "Помаши мне лапкой!"
+        },
         "praise": ["Ура! Прыг-скок!", "Молодец!"],
         "goodbye": ["Пока! Прыг-скок, прыг-скок!", "До свидания! Звони ещё!"]
       }
@@ -224,23 +529,57 @@
     "find-letter": "Найди букву",
     "random-call": "Ой, кто это? Ха-ха, какой смешной номер!",
     "battery-low": "Телефон разряжается.",
-    "battery-empty": "Телефон разрядился. Пора заряжаться! Пока-пока!"
+    "battery-empty": "Телефон разрядился. Пора заряжаться! Пока-пока!",
+    "your-turn": "Теперь ты! Потяни букву."
   },
   "ladders": {
     "dialing": [
-      { "length": 1, "hint": "always" },
-      { "length": 2, "hint": "always" },
-      { "length": 3, "hint": "always" },
-      { "length": 5, "hint": "always" },
-      { "length": 5, "hint": "afterPause" }
+      {
+        "length": 1,
+        "hint": "always"
+      },
+      {
+        "length": 2,
+        "hint": "always"
+      },
+      {
+        "length": 3,
+        "hint": "always"
+      },
+      {
+        "length": 5,
+        "hint": "always"
+      },
+      {
+        "length": 5,
+        "hint": "afterPause"
+      }
     ],
     "reading": [
-      { "kind": "sounds", "letters": ["М", "С", "А", "О", "У", "Н", "Ш", "Л"] },
-      { "kind": "vowel-pairs", "syllables": ["АУ", "УА", "ИА"] },
-      { "kind": "syllables", "syllables": ["МА", "СА", "НА", "ЛА", "ША", "МО", "СО", "МУ"] },
-      { "kind": "words", "words": ["МАМА"] },
-      { "kind": "words", "words": ["ЛИСА", "СОВА", "ВАЗА", "ЛАПА", "МИША"] },
-      { "kind": "words", "words": ["ПАПА", "БАБА", "КОТ", "ДОМ", "СОК", "СОМ"] }
+      {
+        "kind": "sounds",
+        "letters": ["М", "С", "А", "О", "У", "Н", "Ш", "Л"]
+      },
+      {
+        "kind": "vowel-pairs",
+        "syllables": ["АУ", "УА", "ИА"]
+      },
+      {
+        "kind": "syllables",
+        "syllables": ["МА", "СА", "НА", "ЛА", "ША", "МО", "СО", "МУ"]
+      },
+      {
+        "kind": "words",
+        "words": ["МАМА"]
+      },
+      {
+        "kind": "words",
+        "words": ["ЛИСА", "СОВА", "ВАЗА", "ЛАПА", "МИША"]
+      },
+      {
+        "kind": "words",
+        "words": ["ПАПА", "БАБА", "КОТ", "ДОМ", "СОК", "СОМ"]
+      }
     ]
   }
 }

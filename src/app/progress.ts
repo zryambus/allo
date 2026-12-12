@@ -1,27 +1,45 @@
-// Прогресс по лестницам сложности, хранится в localStorage. Ребёнку уровни не показываются.
+// Прогресс по лестницам сложности и выбранный режим; хранится в localStorage. Ребёнку уровни не показываются.
 
-/** Сколько звонков подряд без подсказок нужно, чтобы перейти на следующую ступень. */
+/** Сколько успехов подряд без подсказок нужно, чтобы перейти на следующую ступень. */
 export const STREAK_TO_ADVANCE = 3;
 const KEY = 'allo.progress.v1';
 
-export interface Progress {
-  dialing: { step: number; streak: number };
+export interface Ladder {
+  step: number;
+  streak: number;
 }
 
-export const initialProgress: Progress = { dialing: { step: 0, streak: 0 } };
+export type Mode = 'digits' | 'letters';
+
+export interface Progress {
+  /** Длина номера в режиме «Номер». */
+  dialing: Ladder;
+  /** Ступень чтения в режиме «Буквы». */
+  reading: Ladder;
+  /** Какой режим открыт на главном экране. */
+  mode: Mode;
+}
+
+export const initialProgress: Progress = {
+  dialing: { step: 0, streak: 0 },
+  reading: { step: 0, streak: 0 },
+  mode: 'digits',
+};
+
+function ladder(raw: Partial<Ladder> | undefined): Ladder {
+  const int = (v: unknown) => (Number.isInteger(Number(v)) && Number(v) >= 0 ? Number(v) : 0);
+  return { step: int(raw?.step), streak: int(raw?.streak) };
+}
 
 export function loadProgress(storage: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): Progress {
   try {
     const raw = storage?.getItem(KEY);
     if (!raw) return initialProgress;
     const parsed = JSON.parse(raw) as Partial<Progress>;
-    const step = Number(parsed.dialing?.step);
-    const streak = Number(parsed.dialing?.streak);
     return {
-      dialing: {
-        step: Number.isInteger(step) && step >= 0 ? step : 0,
-        streak: Number.isInteger(streak) && streak >= 0 ? streak : 0,
-      },
+      dialing: ladder(parsed.dialing),
+      reading: ladder(parsed.reading),
+      mode: parsed.mode === 'letters' ? 'letters' : 'digits',
     };
   } catch {
     // Испорченные данные или запрещённое хранилище (приватный режим) — начинаем сначала.
@@ -41,14 +59,22 @@ export function saveProgress(
 }
 
 /**
- * Учитывает набранный номер: clean (без ошибок и подсказок после паузы) увеличивает серию,
+ * Учитывает попытку на лестнице: clean (без ошибок и подсказок) увеличивает серию,
  * после STREAK_TO_ADVANCE подряд — следующая ступень. Ошибка сбрасывает серию, но ступень не понижает.
  */
+export function advance(current: Ladder, clean: boolean, stepCount: number): Ladder {
+  const { step, streak } = current;
+  if (!clean) return { step, streak: 0 };
+  if (streak + 1 >= STREAK_TO_ADVANCE && step + 1 < stepCount) return { step: step + 1, streak: 0 };
+  return { step, streak: Math.min(streak + 1, STREAK_TO_ADVANCE) };
+}
+
+/** Набранный номер в режиме «Номер». */
 export function recordDial(progress: Progress, clean: boolean, stepCount: number): Progress {
-  const { step, streak } = progress.dialing;
-  if (!clean) return { ...progress, dialing: { step, streak: 0 } };
-  if (streak + 1 >= STREAK_TO_ADVANCE && step + 1 < stepCount) {
-    return { ...progress, dialing: { step: step + 1, streak: 0 } };
-  }
-  return { ...progress, dialing: { step, streak: Math.min(streak + 1, STREAK_TO_ADVANCE) } };
+  return { ...progress, dialing: advance(progress.dialing, clean, stepCount) };
+}
+
+/** Выполненное задание в режиме «Буквы». */
+export function recordRead(progress: Progress, clean: boolean, stepCount: number): Progress {
+  return { ...progress, reading: advance(progress.reading, clean, stepCount) };
 }

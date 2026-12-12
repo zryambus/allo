@@ -4,8 +4,19 @@ import { expect, test, type Page } from '@playwright/test';
 // поэтому сравниваются только локально; в CI (Linux) снимки игнорируются, см. playwright.config.ts.
 // Обновить эталоны после намеренного изменения вида: npx playwright test ui-kit --update-snapshots
 
-const SECTIONS = ['keys', 'keypad', 'keypad-letters', 'number', 'characters', 'contacts', 'buttons', 'battery'];
-const SCREENS = ['home', 'outgoing', 'incoming', 'incoming-revealed', 'in-call'];
+const SECTIONS = [
+  'keys',
+  'keypad',
+  'keypad-letters',
+  'blend',
+  'mode-switch',
+  'number',
+  'characters',
+  'contacts',
+  'buttons',
+  'battery',
+];
+const SCREENS = ['home', 'outgoing', 'incoming', 'incoming-revealed', 'blend', 'in-call'];
 
 // Смена только хэша — навигация внутри документа: ждём, пока React покажет экран.
 async function openScreen(page: Page, id: string) {

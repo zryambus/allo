@@ -98,6 +98,14 @@ describe('свободная игра', () => {
   });
 });
 
+describe('звонок без набора', () => {
+  it('dial сразу запускает гудки контакту и не идёт в зачёт набора', () => {
+    const { state, effects } = run([{ type: 'dial', id: 'fox' }], env(3));
+    expect(state).toEqual({ phase: 'ringing', callee: { kind: 'contact', id: 'fox' } });
+    expect(effects).toEqual([{ kind: 'ring' }]);
+  });
+});
+
 describe('разговор', () => {
   const ringing: State = { phase: 'ringing', callee: { kind: 'contact', id: 'cat' } };
 
@@ -163,7 +171,7 @@ describe('лестница длины номера', () => {
   });
 
   it('с последней ступени не уходит', () => {
-    let p = { dialing: { step: 4, streak: 0 } };
+    let p = { ...initialProgress, dialing: { step: 4, streak: 0 } };
     for (let i = 0; i < 10; i++) p = recordDial(p, true, 5);
     expect(p.dialing.step).toBe(4);
   });

@@ -15,3 +15,5 @@ export { PhoneFrame, type PhoneFrameProps } from './phone/PhoneFrame';
 export { OutgoingCallScreen, type OutgoingCallScreenProps } from './screens/OutgoingCallScreen';
 export { IncomingCallScreen, type IncomingCallScreenProps } from './screens/IncomingCallScreen';
 export { InCallScreen, type InCallScreenProps } from './screens/InCallScreen';
+export { ModeSwitch, type ModeSwitchProps } from './phone/ModeSwitch';
+export { BlendWord, type BlendWordProps } from './blend/BlendWord';

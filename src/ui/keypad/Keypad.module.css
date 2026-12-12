@@ -11,3 +11,8 @@
     row-gap: 8px;
   }
 }
+
+.corner {
+  display: grid;
+  place-items: center;
+}

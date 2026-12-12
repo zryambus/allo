@@ -71,7 +71,7 @@ describe('экран «Позвони по номеру»', () => {
     expect(played.some((id) => id.startsWith('line-cat-praise-'))).toBe(true);
     expect(played.some((id) => id.startsWith('line-cat-goodbye-'))).toBe(true);
     expect(screen.getByRole('button', { name: 'Котик' })).toBeInTheDocument();
-    expect(JSON.parse(localStorage.getItem('allo.progress.v1')!)).toEqual({ dialing: { step: 0, streak: 1 } });
+    expect(JSON.parse(localStorage.getItem('allo.progress.v1')!)).toMatchObject({ dialing: { step: 0, streak: 1 } });
   });
 
   it('красная трубка во время гудков возвращает домой и глушит звук', async () => {

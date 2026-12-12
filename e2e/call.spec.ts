@@ -20,7 +20,9 @@ test('набрать номер Котика → гудки → разговор
   await wave.tap();
 
   await expect(page.getByRole('button', { name: 'Котик' })).toBeVisible({ timeout: 20_000 });
-  expect(await page.evaluate(() => localStorage.getItem('allo.progress.v1'))).toBe('{"dialing":{"step":0,"streak":1}}');
+  expect(await page.evaluate(() => localStorage.getItem('allo.progress.v1'))).toContain(
+    '"dialing":{"step":0,"streak":1}',
+  );
   expect(errors).toEqual([]);
 });
 

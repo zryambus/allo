@@ -1,5 +1,5 @@
-// Режим «Позвони по номеру»: главный экран с контактами и клавиатурой, гудки, разговор.
-import { useMemo, useState } from 'react';
+// Телефон: главный экран режима «Номер» (контакты и клавиатура) или «Буквы», гудки и разговор.
+import { useMemo, useState, type ReactNode } from 'react';
 import { useAudio } from '../audio';
 import { pack, type Contact } from '../content';
 import {
@@ -8,6 +8,7 @@ import {
   ContactGrid,
   InCallScreen,
   Keypad,
+  ModeSwitch,
   NumberDisplay,
   OutgoingCallScreen,
   PhoneFrame,
@@ -16,7 +17,9 @@ import {
 } from '../ui';
 import { targetNumber, type Env, type HomeState, type TalkingState } from './call/machine';
 import { useCallFlow, type Timing } from './call/useCallFlow';
-import { loadProgress, recordDial, saveProgress } from './progress';
+import { LettersMode } from './LettersMode';
+import { loadProgress, recordDial, recordRead, saveProgress, type Progress } from './progress';
+import type { ReadingTiming } from './reading/useReadingFlow';
 import styles from './PhoneScreen.module.css';
 
 const characters = new Map(pack.characters.map((c) => [c.id, c]));
@@ -25,7 +28,7 @@ const look = (contact: Contact) => {
   return { species: character.species as Species, name: character.name };
 };
 
-export function PhoneScreen({ timing }: { timing?: Timing }) {
+export function PhoneScreen({ timing, readingTiming }: { timing?: Timing; readingTiming?: ReadingTiming }) {
   const audio = useAudio();
   const [progress, setProgress] = useState(loadProgress);
   const steps = pack.ladders.dialing;
@@ -38,22 +41,69 @@ export function PhoneScreen({ timing }: { timing?: Timing }) {
     audio,
     env,
     timing,
-    onDialed: (clean) =>
-      setProgress((p) => {
-        const next = recordDial(p, clean, steps.length);
-        saveProgress(next);
-        return next;
-      }),
+    onDialed: (clean) => update((p) => recordDial(p, clean, steps.length)),
   });
 
-  if (state.phase === 'home') return <Home state={state} env={env} dispatch={dispatch} />;
+  function update(change: (p: Progress) => Progress) {
+    setProgress((p) => {
+      const next = change(p);
+      saveProgress(next);
+      return next;
+    });
+  }
 
+  const modeSwitch = (
+    <ModeSwitch
+      mode={progress.mode}
+      onToggle={() => update((p) => ({ ...p, mode: p.mode === 'digits' ? 'letters' : 'digits' }))}
+    />
+  );
+  const call =
+    state.phase === 'home' ? null : <CallView state={state} step={step} mode={progress.mode} dispatch={dispatch} />;
+
+  if (progress.mode === 'letters') {
+    // Режим «Буквы» остаётся смонтированным во время звонка, чтобы не потерять задание.
+    return (
+      <>
+        <div className={styles.layer} hidden={call !== null}>
+          <LettersMode
+            step={progress.reading.step}
+            inCall={call !== null}
+            onRead={(clean) => update((p) => recordRead(p, clean, pack.ladders.reading.length))}
+            onCall={(id) => dispatch({ type: 'dial', id })}
+            modeSwitch={modeSwitch}
+            timing={readingTiming}
+          />
+        </div>
+        {call}
+      </>
+    );
+  }
+  if (state.phase !== 'home') return call;
+  return <Home state={state} env={env} dispatch={dispatch} modeSwitch={modeSwitch} />;
+}
+
+type CallFlow = ReturnType<typeof useCallFlow>;
+
+function CallView({
+  state,
+  step,
+  mode,
+  dispatch,
+}: {
+  state: Exclude<CallFlow['state'], HomeState>;
+  step: Env['step'];
+  mode: Progress['mode'];
+  dispatch: CallFlow['dispatch'];
+}) {
   const contact = pack.contacts.find((c) => c.id === state.callee.id)!;
   const { species, name } = look(contact);
   const hangUp = () => dispatch({ type: 'hangUp' });
 
   if (state.phase === 'ringing') {
-    const caption = state.callee.kind === 'contact' ? targetNumber(contact, step) : undefined;
+    // Под персонажем — то, что «набрали»: номер или прочитанное слово.
+    const caption =
+      state.callee.kind !== 'contact' ? undefined : mode === 'letters' ? contact.word : targetNumber(contact, step);
     return <OutgoingCallScreen species={species} name={name} caption={caption} onHangUp={hangUp} />;
   }
 
@@ -84,10 +134,12 @@ function Home({
   state,
   env,
   dispatch,
+  modeSwitch,
 }: {
   state: HomeState;
   env: Env;
-  dispatch: ReturnType<typeof useCallFlow>['dispatch'];
+  dispatch: CallFlow['dispatch'];
+  modeSwitch: ReactNode;
 }) {
   const selected = env.contacts.find((c) => c.id === state.selected);
   const target = selected ? targetNumber(selected, env.step) : null;
@@ -117,6 +169,7 @@ function Home({
       <Keypad
         hint={target && state.hintShown ? (target[state.progress] ?? null) : null}
         onKey={(digit) => dispatch({ type: 'key', digit })}
+        corner={modeSwitch}
       />
     </PhoneFrame>
   );

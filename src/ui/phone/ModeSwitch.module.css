@@ -1,0 +1,27 @@
+.switch {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  flex: none;
+  border: none;
+  border-radius: 50%;
+  background: var(--key);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 var(--press-depth) 0 var(--key-shadow);
+  cursor: pointer;
+  transition:
+    transform 60ms ease-out,
+    box-shadow 60ms ease-out;
+}
+
+.switch[data-mode='digits'] {
+  color: #3b6fd8;
+}
+
+.switch[data-pressed] {
+  transform: translateY(var(--press-depth));
+  box-shadow: 0 0 0 var(--key-shadow);
+}

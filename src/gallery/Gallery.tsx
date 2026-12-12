@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Battery,
+  BlendWord,
   CallButton,
   Character,
   ContactCard,
@@ -11,6 +12,7 @@ import {
   Key,
   Keypad,
   MOODS,
+  ModeSwitch,
   NumberDisplay,
   OutgoingCallScreen,
   PhoneFrame,
@@ -38,6 +40,25 @@ const SCREENS: Record<string, { title: string; render: () => ReactNode }> = {
   'incoming-revealed': {
     title: 'Входящий: ответили',
     render: () => <IncomingCallScreen species="bear" syllables={['МИ', 'ША']} revealed battery={0.8} />,
+  },
+  blend: {
+    title: 'Буквенный телефон: слияние',
+    render: () => (
+      <PhoneFrame battery={0.8}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-evenly',
+            flex: 1,
+          }}
+        >
+          <Character species="fox" size="140px" />
+          <BlendWord syllables={['ЛИ', 'СА']} merged={0} active={0} hint />
+        </div>
+      </PhoneFrame>
+    ),
   },
   'in-call': {
     title: 'Разговор',
@@ -104,6 +125,37 @@ export function Gallery() {
 
       <Section id="keypad-letters" title="Клавиатура: буквы">
         <Keypad keys={LETTERS} kind="letter" />
+      </Section>
+
+      <Section id="blend" title="Слияние: слово из слогов">
+        <div className="g-row">
+          <Item label="подсказка">
+            <BlendWord syllables={['МА']} merged={0} active={0} hint />
+          </Item>
+          <Item label="слит 1, образец 50%">
+            <BlendWord syllables={['СО', 'ВА']} merged={1} active={1} autoProgress={0.5} />
+          </Item>
+          <Item label="всё слито">
+            <BlendWord syllables={['МА', 'МА']} merged={2} active={null} />
+          </Item>
+          <Item label="три буквы">
+            <BlendWord syllables={['КОТ']} merged={0} active={0} />
+          </Item>
+          <Item label="интерактивный">
+            <BlendDemo />
+          </Item>
+        </div>
+      </Section>
+
+      <Section id="mode-switch" title="Переключатель режима">
+        <div className="g-row">
+          <Item label="цифры → буквы">
+            <ModeSwitch mode="digits" />
+          </Item>
+          <Item label="буквы → цифры">
+            <ModeSwitch mode="letters" />
+          </Item>
+        </div>
       </Section>
 
       <Section id="number" title="Номер">
@@ -185,6 +237,20 @@ export function Gallery() {
         </Section>
       ))}
     </main>
+  );
+}
+
+function BlendDemo() {
+  const [merged, setMerged] = useState(0);
+  const syllables = ['ЛИ'];
+  return (
+    <BlendWord
+      syllables={syllables}
+      merged={merged}
+      active={merged < syllables.length ? merged : null}
+      hint={merged === 0}
+      onMerge={() => setMerged((m) => m + 1)}
+    />
   );
 }
 

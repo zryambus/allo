@@ -68,6 +68,8 @@ export type Event =
   | { type: 'pause' }
   /** Зелёная трубка после свободного набора. */
   | { type: 'call' }
+  /** Звонок контакту без набора (например, прочитали его имя в режиме «Буквы»). */
+  | { type: 'dial'; id: string }
   | { type: 'ringDone' }
   | { type: 'lineEnded'; seq: number }
   | { type: 'action' }
@@ -151,6 +153,9 @@ function reduceHome(state: HomeState, event: Event, env: Env): Result {
         effects: [...effects, { kind: 'dialed', clean: !state.usedHint }, { kind: 'ring' }],
       };
     }
+    case 'dial':
+      if (!env.contacts.some((c) => c.id === event.id)) return { state, effects: [] };
+      return { state: { phase: 'ringing', callee: { kind: 'contact', id: event.id } }, effects: [{ kind: 'ring' }] };
     case 'pause':
       if (!contact || state.hintShown) return { state, effects: [] };
       return { state: { ...state, hintShown: true, usedHint: true }, effects: [] };

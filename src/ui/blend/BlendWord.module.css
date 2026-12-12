@@ -1,0 +1,150 @@
+.word {
+  --tile: round(down, clamp(var(--touch-min), 21vw, 104px), 1px);
+  --gap: 18px;
+  /* Длина провода в активном слоге: чем меньше букв, тем дальше тянуть — так слияние заметнее. */
+  --wire: var(--gap);
+  --overlap: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  font-family: var(--font);
+}
+
+.syllable {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  transition:
+    opacity 200ms,
+    gap 200ms;
+}
+
+.syllable[data-state='merged'] {
+  gap: 0;
+}
+
+.syllable[data-state='todo'] {
+  opacity: 0.45;
+}
+
+.syllable[data-state='active'] {
+  touch-action: none;
+}
+
+.letter {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 50%;
+  background: var(--key);
+  color: #3b6fd8;
+  font-size: calc(var(--tile) * 0.52);
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 var(--press-depth) 0 var(--key-shadow);
+  user-select: none;
+  cursor: pointer;
+  transition: color 200ms;
+}
+
+.syllable[data-state='merged'] .letter {
+  color: var(--green-dark);
+}
+
+.syllable[data-state='merged'] .letter + .letter {
+  margin-left: calc(var(--tile) * -0.12);
+}
+
+.letter[data-draggable] {
+  touch-action: none;
+  cursor: grab;
+  z-index: 2;
+  transform: translateX(calc(var(--p, 0) * (var(--gap) + var(--overlap))));
+  transition:
+    transform 120ms ease-out,
+    color 200ms;
+}
+
+.letter[data-dragging] {
+  transition: none;
+  cursor: grabbing;
+}
+
+.letter[data-hint] {
+  background: #fff3d1;
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+/* Телефонный провод между первой и второй буквой. */
+.wire {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: calc(var(--tile) / 2);
+  width: calc(var(--tile) + var(--gap));
+  height: 0;
+  border-top: 6px dashed var(--ink-soft);
+  transform: translateY(-3px);
+  pointer-events: none;
+  touch-action: none;
+}
+
+.wire[data-hint]::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: calc(var(--tile) / 2);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--hint);
+  animation: run 1.1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    scale: 1.08;
+    box-shadow:
+      0 var(--press-depth) 0 var(--key-shadow),
+      0 0 0 10px var(--hint-glow);
+  }
+}
+
+@keyframes run {
+  to {
+    transform: translateX(var(--gap));
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter[data-hint],
+  .wire[data-hint]::after {
+    animation: none;
+  }
+}
+
+.word[data-letters='2'] {
+  --wire: clamp(48px, 24vw, 120px);
+}
+
+.word[data-letters='3'] {
+  --wire: clamp(32px, 11vw, 56px);
+}
+
+.word[data-letters='4'] {
+  --tile: var(--touch-min);
+  --wire: clamp(24px, 7vw, 40px);
+}
+
+.syllable[data-state='active'] {
+  --gap: var(--wire);
+}
