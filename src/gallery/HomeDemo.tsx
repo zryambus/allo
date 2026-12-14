@@ -47,6 +47,10 @@ export function HomeDemo() {
         <NumberDisplay target={contact.number} progress={progress} />
       </div>
       <Keypad
+        call={{ disabled: true }}
+        backspace={
+          progress ? { label: 'Стереть цифру', onPress: () => setProgress((p) => Math.max(0, p - 1)) } : undefined
+        }
         hint={contact.number[progress] ?? null}
         onKey={(k) => {
           if (k === contact.number[progress]) setProgress((p) => p + 1);

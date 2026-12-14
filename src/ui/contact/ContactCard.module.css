@@ -2,51 +2,52 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 2px;
   min-width: var(--touch-min);
   min-height: var(--touch-min);
-  padding: 10px;
+  height: var(--contact-height, clamp(var(--touch-min), 16cqh, 146px));
+  padding: 4px 3px 6px;
   border: none;
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font);
-  box-shadow: 0 var(--press-depth) 0 var(--key-shadow);
+  box-shadow:
+    0 var(--press-depth) var(--key-shadow),
+    0 6px 12px #25344712;
   cursor: pointer;
   transition:
     transform 60ms ease-out,
     box-shadow 60ms ease-out;
 }
-
 .card[data-pressed] {
   transform: translateY(var(--press-depth));
-  box-shadow: 0 0 0 var(--key-shadow);
+  box-shadow: none;
 }
-
 .card[data-selected] {
-  outline: 5px solid var(--green);
-  outline-offset: 2px;
+  outline: 4px solid var(--purple);
+  background: var(--lilac);
+  box-shadow: 0 6px #493095;
 }
-
 .avatar {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  aspect-ratio: 1;
   height: auto !important;
 }
-
 .caption {
-  font-weight: 900;
-  font-size: clamp(18px, 5.5vw, 26px);
-  letter-spacing: 0.04em;
+  background: var(--green-dark);
+  color: white;
+  border-radius: 100px;
+  font-size: clamp(17px, 3cqh, 24px);
+  font-weight: 950;
   line-height: 1.1;
+  letter-spacing: 0.03em;
+  padding: 2px 9px;
+  min-width: 49%;
+  font-variant-numeric: tabular-nums;
 }
-
-/* Невысокие экраны (iPhone SE): контакты, номер и клавиатура должны поместиться без прокрутки. */
-@media (max-height: 720px) {
-  .card {
-    padding: 6px;
-  }
-  .avatar {
-    width: min(100%, 8vh) !important;
-  }
+.card[data-selected] .caption {
+  background: var(--purple);
 }

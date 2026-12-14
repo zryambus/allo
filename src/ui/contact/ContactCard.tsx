@@ -24,7 +24,7 @@ export function ContactCard({ species, name, caption, selected = false, onPress 
       aria-pressed={selected}
       {...handlers}
     >
-      <Character species={species} size="100%" className={styles.avatar} />
+      <Character portrait species={species} size="100%" className={styles.avatar} />
       {caption && <span className={styles.caption}>{caption}</span>}
     </button>
   );

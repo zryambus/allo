@@ -1,24 +1,25 @@
-/* Общие токены UI-кита. Подключаются один раз из точки входа (main.tsx, gallery). */
 :root {
   --font: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bg: #fff9ee;
+  --surface: #fffdf6;
+  --ink: #332749;
+  --ink-soft: #635875;
+  --purple: #6740c4;
+  --lilac: #eee5ff;
+  --green: #0eac69;
+  --green-dark: #08794c;
+  --red: #ef5261;
+  --red-dark: #b63347;
+  --key: #fffaf0;
+  --key-shadow: #dfd1b5;
+  --hint: #ffad23;
+  --hint-glow: rgb(255 176 32 / 48%);
+  --sky: linear-gradient(#94ddff, #d1f6fc 47%, #fff4c4 78%);
+  --forest-image: url('./phone/forest.svg');
+  --forest: var(--forest-image) center / 100% 100% no-repeat, var(--sky);
 
-  --bg: #ffe8a3;
-  --surface: #fff8e1;
-  --ink: #5a4a1e;
-  --ink-soft: #8a7a4e;
-
-  --green: #3fb950;
-  --green-dark: #2a9a3c;
-  --red: #f0524f;
-  --red-dark: #c73b38;
-  --key: #ffffff;
-  --key-shadow: #e2cf8f;
-  --hint: #ffb020;
-  --hint-glow: rgb(255 176 32 / 45%);
-
-  /* Минимальная цель касания для детского пальца. */
   --touch-min: 72px;
-  --key-size: max(var(--touch-min), min(22vw, 96px, 11vh));
-  --radius: 24px;
-  --press-depth: 6px;
+  --key-size: clamp(var(--touch-min), 11vh, 96px);
+  --radius: 22px;
+  --press-depth: 4px;
 }

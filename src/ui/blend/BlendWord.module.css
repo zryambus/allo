@@ -27,7 +27,7 @@
 }
 
 .syllable[data-state='todo'] {
-  opacity: 0.45;
+  opacity: 0.72;
 }
 
 .syllable[data-state='active'] {
@@ -43,11 +43,11 @@
   justify-content: center;
   width: var(--tile);
   height: var(--tile);
-  border-radius: 50%;
+  border-radius: var(--radius);
   background: var(--key);
-  color: #3b6fd8;
+  color: var(--purple);
   font-size: calc(var(--tile) * 0.52);
-  font-weight: 800;
+  font-weight: 950;
   line-height: 1;
   box-shadow: 0 var(--press-depth) 0 var(--key-shadow);
   user-select: none;
@@ -143,6 +143,15 @@
 .word[data-letters='4'] {
   --tile: var(--touch-min);
   --wire: clamp(24px, 7vw, 40px);
+}
+
+/* На узких экранах сокращаем промежутки, сохраняя размер букв и область касания. */
+@container (width < 340px) {
+  .word[data-letters='4'] {
+    --gap: clamp(4px, 100cqw - 300px, 12px);
+    --wire: clamp(14px, 100cqw - 300px, 24px);
+    gap: 6px;
+  }
 }
 
 .syllable[data-state='active'] {

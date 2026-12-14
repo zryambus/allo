@@ -11,13 +11,13 @@
 
 .mouthTalk {
   transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: center top;
   animation: talk 0.28s ease-in-out infinite alternate;
 }
 
 .paw {
   transform-box: fill-box;
-  transform-origin: 30% 100%;
+  transform-origin: 50% 95%;
   animation: wave 0.6s ease-in-out infinite alternate;
 }
 
@@ -52,7 +52,7 @@
     rotate: -18deg;
   }
   to {
-    rotate: 22deg;
+    rotate: 10deg;
   }
 }
 

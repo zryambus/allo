@@ -1,18 +1,27 @@
 .keypad {
   display: grid;
-  grid-template-columns: repeat(3, var(--key-size));
-  gap: clamp(12px, 4vw, 24px) clamp(16px, 6vw, 32px);
-  justify-content: center;
-  padding-bottom: var(--press-depth);
+  grid-template-columns: repeat(3, minmax(var(--touch-min), 1fr));
+  width: 100%;
+  margin-inline: auto;
+  --key-size: clamp(var(--touch-min), min(10.2cqh, 24cqw), 94px);
+  --press-depth: 0px;
+  place-items: center;
+  max-width: min(100%, calc(4.05 * var(--key-size)));
+  gap: clamp(4px, 4cqh - 19px, 13px) 0;
 }
-
-@media (max-height: 720px) {
-  .keypad {
-    row-gap: 8px;
-  }
-}
-
-.corner {
+.erase {
+  width: var(--key-size);
+  height: var(--key-size);
   display: grid;
   place-items: center;
+  border-radius: 50%;
+  font-size: 24px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.erase[data-pressed] {
+  background: #dedbe9;
 }

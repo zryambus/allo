@@ -45,3 +45,42 @@ test('главный экран с контактами и клавиатуро�
     expect(Math.min(r.width, r.height)).toBeGreaterThanOrEqual(72);
   }
 });
+
+test('на небольшом экране трубка под нулём и не сдвигается при наборе', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await button('Включить телефон').tap();
+  const call = button('Позвонить');
+  await expect(call).toBeDisabled();
+  const zero = (await button('0').boundingBox())!;
+  const before = (await call.boundingBox())!;
+  expect(before.y).toBeGreaterThanOrEqual(zero.y + zero.height);
+  expect(before.y + before.height).toBeLessThanOrEqual(667);
+  expect(before.x + before.width / 2).toBeCloseTo(zero.x + zero.width / 2, 0);
+  for (const digit of '1234567') await button(digit).tap();
+  await expect(call).toBeEnabled();
+  expect(await call.boundingBox()).toEqual(before);
+  const erase = (await button('Стереть цифру').boundingBox())!;
+  expect(erase.x).toBeGreaterThan(before.x + before.width);
+  expect(erase.y).toBeCloseTo(before.y, 0);
+});
+
+test('незнакомый номер → голосовой ответ → исправить цифру и дозвониться', async ({ page }) => {
+  await page.goto('/');
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await button('Включить телефон').tap();
+  const erase = button('Стереть цифру');
+  await expect(erase).toBeHidden();
+  await button('1').tap();
+  await button('9').tap();
+  await button('Позвонить').tap();
+  await expect(page.getByRole('img', { name: 'Абонент не найден' })).toBeVisible({ timeout: 10000 });
+  const number = page.getByTestId('dial-area');
+  await expect(number).toHaveText('19', { timeout: 8000 });
+  await erase.tap();
+  await expect(number).toHaveText('1');
+  await button('5').tap();
+  await button('Позвонить').tap();
+  await expect(button('Положить трубку, Котик')).toBeVisible();
+});

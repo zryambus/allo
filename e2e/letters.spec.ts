@@ -54,3 +54,37 @@ test('переключатель режима: цифры ⇄ буквы, выб
   await page.getByRole('button', { name: 'Цифры' }).tap();
   await expect(page.getByRole('button', { name: 'Котик' })).toBeVisible();
 });
+
+for (const step of [0, 4]) {
+  test(`возврат к цифрам касанием в том же месте со ступени ${step}`, async ({ page }) => {
+    await page.setViewportSize(step === 0 ? { width: 390, height: 844 } : { width: 320, height: 568 });
+    await page.addInitScript((step) => {
+      localStorage.setItem(
+        'allo.progress.v1',
+        JSON.stringify({
+          dialing: { step: 0, streak: 0 },
+          reading: { step, streak: 0 },
+          mode: 'digits',
+        }),
+      );
+    }, step);
+    await page.goto('/');
+    const button = (name: string) => page.getByRole('button', { name, exact: true });
+    await button('Включить телефон').tap();
+    const origin = (await button('Буквы').boundingBox())!;
+    const tap = () => page.touchscreen.tap(origin.x + origin.width / 2, origin.y + origin.height / 2);
+    await tap();
+    await expect(button('Цифры')).toBeVisible();
+    expect(await button('Цифры').boundingBox()).toEqual(origin);
+    if (step === 0) {
+      await expect(button('М')).toBeVisible();
+    } else {
+      await expect(page.getByTestId('blend-area').getByRole('group', { name: 'ЛИСА' })).toBeVisible();
+      for (const tile of await page.getByTestId('blend-area').locator('[data-letter]').all()) {
+        await expect(tile).toBeInViewport({ ratio: 1 });
+      }
+    }
+    await tap();
+    await expect(button('Буквы')).toBeVisible();
+  });
+}

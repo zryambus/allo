@@ -1,6 +1,27 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(var(--touch-min), 1fr));
-  gap: clamp(10px, 3vw, 18px);
+  gap: clamp(9px, 1.9cqh, 16px) clamp(10px, 3cqw, 16px);
   padding-bottom: var(--press-depth);
+}
+
+.grid[data-fit] {
+  --contact-height: 100%;
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+  row-gap: clamp(8px, 4cqh - 16px, 14px);
+}
+
+/* При очень низком окне оставляем крупные карточки в одной пролистываемой строке. */
+@container (height < 582px) {
+  .grid[data-fit] {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: max(var(--touch-min), 27%);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 4px 8px;
+    touch-action: pan-x;
+  }
 }

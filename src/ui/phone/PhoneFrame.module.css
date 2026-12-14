@@ -2,14 +2,14 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: var(--forest);
   padding: calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 16px)
     calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 16px);
-  transition: background 300ms;
 }
 
 .frame[data-tone='call'] {
-  background: linear-gradient(#cdebd3, #a6dcb2);
+  background-image: linear-gradient(transparent 65%, #18594622), var(--forest-image), var(--sky);
+  background-size: 100% 100%;
 }
 
 .status {
@@ -17,6 +17,7 @@
   justify-content: space-between;
   align-items: center;
   min-height: 32px;
+  padding: 0 7px 4px 3px;
   color: var(--ink);
 }
 
@@ -26,6 +27,11 @@
 }
 
 .content {
+  container-type: size;
+  width: 100%;
+  max-width: 440px;
+  align-self: center;
+  --key-size: clamp(var(--touch-min), 11.6cqh, 96px);
   flex: 1;
   min-height: 0;
   display: flex;

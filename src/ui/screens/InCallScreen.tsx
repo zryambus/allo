@@ -33,7 +33,7 @@ export function InCallScreen({
         {onCharacterPress ? (
           <PressableCharacter species={species} mood={mood} name={name} onPress={onCharacterPress} />
         ) : (
-          <Character species={species} mood={mood} size="min(68vw, 300px)" />
+          <Character species={species} mood={mood} size="min(108cqw, 56cqh)" />
         )}
         {action && <div className={styles.action}>{action}</div>}
       </div>
@@ -64,7 +64,7 @@ function PressableCharacter({
       aria-label={`Нажать на ${name}`}
       {...handlers}
     >
-      <Character species={species} mood={mood} size="min(68vw, 300px)" />
+      <Character species={species} mood={mood} size="min(108cqw, 56cqh)" />
     </button>
   );
 }

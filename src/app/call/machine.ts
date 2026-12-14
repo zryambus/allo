@@ -3,7 +3,7 @@
 // которые исполняет useCallFlow (звук — сразу в обработчике касания, это важно для iOS).
 import { clipId, numberAt, type Contact, type DialingStep, type LineKind } from '../../content';
 
-/** Сколько цифр можно набрать «просто так», прежде чем дозвонишься до случайного абонента. */
+/** Максимальная длина номера при свободном наборе. */
 export const FREE_MAX = 7;
 
 export interface Env {
@@ -13,8 +13,7 @@ export interface Env {
   pick: (n: number) => number;
 }
 
-/** Кому звоним: контакту или «случайному» абоненту за выдуманным номером. */
-export type Callee = { kind: 'contact'; id: string } | { kind: 'random'; id: string };
+export type Callee = { kind: 'contact'; id: string } | { kind: 'unknown'; number: string };
 
 export type ActionKind = Contact['lines']['actions'][number]['kind'];
 
@@ -64,6 +63,7 @@ export type State = HomeState | RingingState | TalkingState;
 export type Event =
   | { type: 'select'; id: string }
   | { type: 'key'; digit: string }
+  | { type: 'backspace' }
   /** Ребёнок долго не нажимает — показать подсказку. */
   | { type: 'pause' }
   /** Зелёная трубка после свободного набора. */
@@ -128,14 +128,24 @@ function reduceHome(state: HomeState, event: Event, env: Env): Result {
         effects: [{ kind: 'say', clip: clipId.phrase(`call-${event.id}`) }],
       };
     }
+    case 'backspace': {
+      if (!state.selected && !state.free) return { state, effects: [] };
+      const effects: Effect[] = [{ kind: 'stopAll' }];
+      if (state.free) return { state: { ...state, free: state.free.slice(0, -1) }, effects };
+      if (!state.progress) return { state: home(), effects };
+      return {
+        state: { ...state, progress: state.progress - 1, hintShown: env.step.hint === 'always' },
+        effects,
+      };
+    }
     case 'key': {
       const press: Effect[] = [{ kind: 'dtmf', digit: event.digit }];
       if (!contact) {
-        // Свободная игра: каждая цифра звучит, длинный номер — звонок случайному абоненту.
+        if (state.free.length >= FREE_MAX) return { state, effects: [] };
         const free = state.free + event.digit;
-        const effects: Effect[] = [...press, { kind: 'say', clip: clipId.digit(event.digit) }];
-        if (free.length >= FREE_MAX) return startRandomCall(env, effects);
-        return { state: { ...state, free }, effects };
+        // Звёздочка и решётка звучат только тоном.
+        if (event.digit !== '*' && event.digit !== '#') press.push({ kind: 'say', clip: clipId.digit(event.digit) });
+        return { state: { ...state, free }, effects: press };
       }
       const target = targetNumber(contact, env.step);
       if (event.digit !== target[state.progress]) {
@@ -168,23 +178,18 @@ function reduceHome(state: HomeState, event: Event, env: Env): Result {
       return { state: { ...state, hintShown: true, usedHint: true }, effects: [] };
     case 'call': {
       if (contact || !state.free) return { state, effects: [] };
-      // Набрал по памяти номер контакта — дозвонился до него, иначе — до случайного абонента.
       const match = env.contacts.find((c) => targetNumber(c, env.step) === state.free);
-      if (match)
-        return { state: { phase: 'ringing', callee: { kind: 'contact', id: match.id } }, effects: [{ kind: 'ring' }] };
-      return startRandomCall(env, []);
+      const callee: Callee = match ? { kind: 'contact', id: match.id } : { kind: 'unknown', number: state.free };
+      return { state: { phase: 'ringing', callee }, effects: [{ kind: 'ring' }] };
     }
     default:
       return { state, effects: [] };
   }
 }
 
-function startRandomCall(env: Env, effects: Effect[]): Result {
-  const contact = env.contacts[env.pick(env.contacts.length)]!;
-  return {
-    state: { phase: 'ringing', callee: { kind: 'random', id: contact.id } },
-    effects: [...effects, { kind: 'ring' }],
-  };
+function endCall(callee: Callee): Result {
+  const state = callee.kind === 'unknown' ? { ...home(), free: callee.number } : home();
+  return { state, effects: [{ kind: 'stopAll' }] };
 }
 
 function reduceRinging(state: RingingState, event: Event, env: Env): Result {
@@ -194,7 +199,7 @@ function reduceRinging(state: RingingState, event: Event, env: Env): Result {
       return { state: talking, effects: [{ kind: 'stopRing' }, lineEffect(talking)] };
     }
     case 'hangUp':
-      return { state: home(), effects: [{ kind: 'stopAll' }] };
+      return endCall(state.callee);
     default:
       return { state, effects: [] };
   }
@@ -202,8 +207,8 @@ function reduceRinging(state: RingingState, event: Event, env: Env): Result {
 
 function startTalking(callee: Callee, env: Env): TalkingState {
   const base = { phase: 'talking' as const, callee, index: 0, seq: 1, waiting: false, retries: 0, acted: false };
-  if (callee.kind === 'random') {
-    return { ...base, script: [{ clip: clipId.phrase('random-call'), kind: 'say' }], action: null };
+  if (callee.kind === 'unknown') {
+    return { ...base, script: [{ clip: clipId.phrase('number-not-found'), kind: 'say' }], action: null };
   }
   const contact = env.contacts.find((c) => c.id === callee.id)!;
   const { greeting, chat, praise, goodbye, actions } = contact.lines;
@@ -228,7 +233,7 @@ function lineEffect(state: TalkingState): Effect {
 
 /** Перейти к реплике index (или закончить разговор, если реплик больше нет). */
 function goTo(state: TalkingState, index: number, patch: Partial<TalkingState> = {}): Result {
-  if (index >= state.script.length) return { state: home(), effects: [{ kind: 'stopAll' }] };
+  if (index >= state.script.length) return endCall(state.callee);
   const next: TalkingState = { ...state, ...patch, index, seq: state.seq + 1, waiting: false };
   return { state: next, effects: [lineEffect(next)] };
 }
@@ -251,7 +256,7 @@ function reduceTalking(state: TalkingState, event: Event): Result {
       return goTo(state, state.index + 2);
     }
     case 'hangUp':
-      return { state: home(), effects: [{ kind: 'stopAll' }] };
+      return endCall(state.callee);
     default:
       return { state, effects: [] };
   }

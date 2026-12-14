@@ -155,14 +155,23 @@ function CallView({
   battery?: number;
   dispatch: CallFlow['dispatch'];
 }) {
-  const contact = pack.contacts.find((c) => c.id === state.callee.id)!;
-  const { species, name } = look(contact);
   const hangUp = () => dispatch({ type: 'hangUp' });
+  const { callee } = state;
+  if (callee.kind === 'unknown') {
+    return (
+      <OutgoingCallScreen
+        number={callee.number}
+        answered={state.phase === 'talking'}
+        battery={battery}
+        onHangUp={hangUp}
+      />
+    );
+  }
+  const contact = pack.contacts.find((c) => c.id === callee.id)!;
+  const { species, name } = look(contact);
 
   if (state.phase === 'ringing') {
-    // Под персонажем — то, что «набрали»: номер или прочитанное слово.
-    const caption =
-      state.callee.kind !== 'contact' ? undefined : mode === 'letters' ? contact.word : targetNumber(contact, step);
+    const caption = mode === 'letters' ? contact.word : targetNumber(contact, step);
     return <OutgoingCallScreen species={species} name={name} caption={caption} battery={battery} onHangUp={hangUp} />;
   }
 
@@ -207,7 +216,7 @@ function Home({
   const target = selected ? targetNumber(selected, env.step) : null;
   return (
     <PhoneFrame battery={battery}>
-      <ContactGrid>
+      <ContactGrid fit>
         {env.contacts.map((c) => (
           <ContactCard
             key={c.id}
@@ -218,21 +227,29 @@ function Home({
           />
         ))}
       </ContactGrid>
-      <div className={styles.middle} data-testid="dial-area">
-        {target ? (
-          <NumberDisplay target={target} progress={state.progress} showHint={state.hintShown} />
-        ) : state.free ? (
-          <>
+      <div className={styles.dialer}>
+        <div className={styles.middle} data-testid="dial-area">
+          {target ? (
+            <NumberDisplay target={target} progress={state.progress} showHint={state.hintShown} />
+          ) : state.free ? (
             <NumberDisplay target={state.free} progress={state.free.length} showHint={false} />
-            <CallButton variant="accept" label="Позвонить" onPress={() => dispatch({ type: 'call' })} />
-          </>
-        ) : null}
+          ) : null}
+        </div>
+        <Keypad
+          hint={target && state.hintShown ? (target[state.progress] ?? null) : null}
+          onKey={(digit) => dispatch({ type: 'key', digit })}
+          corner={modeSwitch}
+          call={{ disabled: !state.free, onPress: () => dispatch({ type: 'call' }) }}
+          backspace={
+            state.free || selected
+              ? {
+                  label: selected && !state.progress ? 'Отменить выбор' : 'Стереть цифру',
+                  onPress: () => dispatch({ type: 'backspace' }),
+                }
+              : undefined
+          }
+        />
       </div>
-      <Keypad
-        hint={target && state.hintShown ? (target[state.progress] ?? null) : null}
-        onKey={(digit) => dispatch({ type: 'key', digit })}
-        corner={modeSwitch}
-      />
     </PhoneFrame>
   );
 }

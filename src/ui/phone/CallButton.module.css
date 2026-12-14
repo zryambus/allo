@@ -1,15 +1,15 @@
 .button {
-  --size: max(var(--touch-min), min(24vw, 104px));
+  --size: max(var(--touch-min), min(24cqw, 98px));
   --color: var(--green);
   --shadow: var(--green-dark);
   width: var(--size);
   height: var(--size);
-  border: none;
   border-radius: 50%;
   background: var(--color);
   color: #fff;
   box-shadow: 0 var(--press-depth) 0 var(--shadow);
   cursor: pointer;
+  border: 3px solid #ffffffbd;
   display: grid;
   place-items: center;
   transition:
@@ -18,7 +18,7 @@
 }
 
 .button[data-size='large'] {
-  --size: max(96px, min(34vw, 150px));
+  --size: max(96px, min(30cqw, 118px));
 }
 
 .button[data-variant='hangup'] {
@@ -37,8 +37,8 @@
 }
 
 .icon {
-  width: 72%;
-  height: 72%;
+  width: 92%;
+  height: 92%;
 }
 
 .button[data-variant='hangup'] .icon {
@@ -71,4 +71,25 @@
   .button[data-attention] {
     animation: none;
   }
+}
+
+.button[data-size='dial'] {
+  --size: var(--key-size);
+  background: #16b962;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+.button[data-size='dial'] .icon {
+  width: 100%;
+  height: 100%;
+  translate: -2% -2%;
+}
+.button[data-size='dial']:disabled {
+  background: #78cc97;
+  cursor: default;
+}
+.button[data-size='dial'][data-pressed] {
+  background: var(--green-dark);
+  scale: 0.95;
 }
