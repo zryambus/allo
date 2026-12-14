@@ -25,10 +25,14 @@ import { HomeDemo } from './HomeDemo';
 // Все компоненты UI-кита во всех состояниях. Открывается по /ui.html.
 // #only=<id> показывает один полноэкранный экран — так удобно смотреть на телефоне и снимать скриншоты.
 
-const LETTERS = ['М', 'А', 'С', 'О', 'Н', 'У', 'Л', 'И', 'Ы'];
+const LETTERS = ['М', 'С', 'А', 'О', 'У', 'Н', 'Ш', 'Л'];
 
 const SCREENS: Record<string, { title: string; render: () => ReactNode }> = {
   home: { title: 'Главный экран (интерактивный)', render: () => <HomeDemo /> },
+  unknown: {
+    title: 'Абонент не найден',
+    render: () => <OutgoingCallScreen number="019" answered battery={0.8} />,
+  },
   outgoing: {
     title: 'Гудки',
     render: () => <OutgoingCallScreen species="cat" name="Котик" caption="123" battery={0.8} />,
@@ -124,11 +128,18 @@ export function Gallery() {
       </Section>
 
       <Section id="keypad" title="Клавиатура: цифры с подсказкой">
-        <Keypad keys={DIGIT_LAYOUT} hint="7" dimOthers />
+        <Keypad
+          keys={DIGIT_LAYOUT}
+          hint="7"
+          dimOthers
+          call={{}}
+          corner={<ModeSwitch mode="digits" />}
+          backspace={{ label: 'Стереть цифру' }}
+        />
       </Section>
 
       <Section id="keypad-letters" title="Клавиатура: буквы">
-        <Keypad keys={LETTERS} kind="letter" />
+        <Keypad keys={LETTERS} kind="letter" corner={<ModeSwitch mode="letters" />} />
       </Section>
 
       <Section id="blend" title="Слияние: слово из слогов">

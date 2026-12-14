@@ -122,6 +122,49 @@ describe('экран «Позвони по номеру»', () => {
     expect(screen.getByRole('button', { name: /^Положить трубку/ })).toBeInTheDocument();
   });
 
+  it('звёздочка и решётка дают тон, их можно стереть до пустой строки', () => {
+    const { engine, played } = fakeEngine();
+    render(
+      <AudioProvider engine={engine}>
+        <PhoneScreen timing={TIMING} />
+      </AudioProvider>,
+    );
+    const call = screen.getByRole('button', { name: 'Позвонить' });
+    expect(call).toBeDisabled();
+    press('*');
+    press('#');
+    expect(played).toEqual(['dtmf:*', 'dtmf:#']);
+    expect(screen.getByTestId('dial-area')).toHaveTextContent('*#');
+    expect(call).toBeEnabled();
+    press('Стереть цифру');
+    press('Стереть цифру');
+    expect(call).toBeDisabled();
+    expect(screen.getByTestId('dial-area')).toBeEmptyDOMElement();
+  });
+
+  it('можно исправить номер после голосового ответа и позвонить Котику', async () => {
+    const { engine, played } = fakeEngine();
+    render(
+      <AudioProvider engine={engine}>
+        <PhoneScreen timing={TIMING} />
+      </AudioProvider>,
+    );
+    expect(screen.queryByRole('button', { name: 'Стереть цифру' })).not.toBeInTheDocument();
+    press('1');
+    press('9');
+    press('Позвонить');
+    expect(screen.getByRole('img', { name: 'Неизвестный номер' })).toBeInTheDocument();
+    await advance(TIMING.ringDelay + TIMING.ring);
+    await flush();
+    expect(played.slice(-2)).toEqual(['loop:ringback', 'phrase-number-not-found']);
+    expect(screen.getByTestId('dial-area')).toHaveTextContent('19');
+    press('Стереть цифру');
+    expect(screen.getByTestId('dial-area')).toHaveTextContent(/^1$/);
+    press('5');
+    press('Позвонить');
+    expect(screen.getByRole('button', { name: 'Положить трубку, Котик' })).toBeInTheDocument();
+  });
+
   it('на поздней ступени подсказка появляется только после паузы', async () => {
     localStorage.setItem(
       'allo.progress.v1',

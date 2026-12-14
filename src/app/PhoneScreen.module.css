@@ -1,20 +1,39 @@
-/* Между контактами и клавиатурой: номер, который набираем, или свободный набор с зелёной трубкой. */
+.dialer {
+  flex: none;
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(8px, 5cqh - 20px, 18px);
+}
+
+/* Светлая подложка продолжается до нижней границы, включая безопасную зону. */
+.dialer::before {
+  content: '';
+  position: absolute;
+  inset: 0 -16px calc(-16px - env(safe-area-inset-bottom));
+  border-radius: 40px 40px 0 0;
+  background: #fffffff2;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  z-index: -1;
+}
+
 .middle {
-  flex: 1;
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
+  height: clamp(44px, 17cqh - 55px, 86px);
+  display: grid;
+  place-items: center;
+  --number-size: clamp(26px, 9cqh - 26px, 48px);
+}
+.middle:empty::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c7c3d6;
+  box-shadow:
+    -16px 0 #c7c3d6,
+    16px 0 #c7c3d6;
 }
 
-@media (max-height: 720px) {
-  .middle {
-    min-height: 56px;
-  }
-}
-
-/* Режим «Буквы» под экраном звонка. */
 .layer {
   height: 100%;
 }

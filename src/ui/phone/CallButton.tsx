@@ -9,12 +9,13 @@ export interface CallButtonProps {
   label: string;
   /** Пульсировать, привлекая внимание (входящий звонок). */
   attention?: boolean;
-  size?: 'normal' | 'large';
+  size?: 'normal' | 'large' | 'dial';
+  disabled?: boolean;
   onPress?: () => void;
 }
 
-export function CallButton({ variant, label, attention = false, size = 'normal', onPress }: CallButtonProps) {
-  const { pressed, handlers } = usePress(onPress);
+export function CallButton({ variant, label, attention = false, size = 'normal', disabled, onPress }: CallButtonProps) {
+  const { pressed, handlers } = usePress(onPress, { disabled });
   return (
     <button
       type="button"
@@ -23,6 +24,7 @@ export function CallButton({ variant, label, attention = false, size = 'normal',
       data-size={size}
       data-attention={attention || undefined}
       data-pressed={pressed || undefined}
+      disabled={disabled}
       aria-label={label}
       {...handlers}
     >

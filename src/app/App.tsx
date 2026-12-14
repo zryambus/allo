@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useAudio } from '../audio';
 import { clipId } from '../content';
-import { Battery, PhoneFrame } from '../ui';
+import { Battery, Character, PhoneFrame } from '../ui';
 import { ParentLock } from './parent/ParentLock';
 import { ParentPanel } from './parent/ParentPanel';
 import { chargeAt, loadSessionStart, saveSessionStart, useSessionCharge } from './parent/session';
@@ -70,11 +70,17 @@ export function App() {
     <>
       {power === 'off' ? (
         <main className="screen screen--off">
+          <div className="logo" aria-hidden="true">
+            Алло!
+          </div>
+          <div aria-hidden="true">
+            <Character species="bear" mood="waving" size="min(99vw, 52dvh, 465px)" />
+          </div>
           {/* Подпись — для взрослого; ребёнку достаточно большой зелёной кнопки. */}
           <button type="button" className="power-button" onPointerDown={() => turnOn()} aria-label="Включить телефон">
             <PhoneIcon />
+            Включить телефон
           </button>
-          <p className="hint">Включить телефон</p>
         </main>
       ) : power === 'empty' ? (
         <main className="phone">

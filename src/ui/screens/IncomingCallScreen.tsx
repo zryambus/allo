@@ -32,7 +32,7 @@ export function IncomingCallScreen({
   return (
     <PhoneFrame battery={battery} tone="call">
       <div className={styles.callBody}>
-        <Character species={species} hidden={!revealed} size="min(48vw, 220px)" />
+        <Character species={species} hidden={!revealed} size="min(100cqw, 48cqh)" />
         <div className={styles.word} data-testid="incoming-syllables">
           {syllables.map((s, i) => (
             <span key={i} className={styles.wordPart}>

@@ -26,9 +26,13 @@ describe('Keypad', () => {
     expect(screen.getByRole('button', { name: '1' })).toHaveAttribute('data-state', 'dimmed');
   });
 
-  it('по умолчанию — 10 цифр без * и #', () => {
+  it('цифры без дополнительных подписей и нижний ряд * 0 #', () => {
     render(<Keypad />);
-    expect(screen.getAllByRole('button')).toHaveLength(10);
+    const buttons = screen.getAllByRole('button');
+    expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual([...'123456789*0#']);
+    for (const digit of '0123456789') {
+      expect(screen.getByRole('button', { name: digit }).textContent).toBe(digit);
+    }
   });
 });
 

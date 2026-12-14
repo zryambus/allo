@@ -12,6 +12,7 @@ export interface KeyProps {
 }
 
 export function Key({ label, state = 'idle', kind = 'digit', onPress }: KeyProps) {
+  const symbol = label === '*' || label === '#';
   const { pressed, handlers } = usePress(onPress ? () => onPress(label) : undefined);
   return (
     <button
@@ -23,7 +24,23 @@ export function Key({ label, state = 'idle', kind = 'digit', onPress }: KeyProps
       aria-label={label}
       {...handlers}
     >
-      {label}
+      {symbol ? (
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          stroke="currentColor"
+          strokeWidth="3.3"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path
+            d={label === '*' ? 'M16 4v24 M5.6 10l20.8 12 M5.6 22l20.8-12' : 'M13 4L9 28 M23 4l-4 24 M5 12h23 M4 20h23'}
+          />
+        </svg>
+      ) : (
+        label
+      )}
     </button>
   );
 }

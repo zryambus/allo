@@ -17,7 +17,7 @@ export interface LettersModeProps {
   onRead: (clean: boolean) => void;
   onSyllableActivity?: (syllable: string, activity: SyllableActivity) => void;
   onCall: (contactId: string) => void;
-  /** Переключатель режима для угла клавиатуры / низа экрана. */
+  /** Возврат к цифрам в левом нижнем углу. */
   modeSwitch: ReactNode;
   timing?: ReadingTiming;
   battery?: number;
@@ -59,43 +59,39 @@ export function LettersMode({
     wasInCall.current = inCall;
   }, [inCall, dispatch]);
 
-  if (state.phase === 'find') {
-    // Буквенная клавиатура из букв ступени: 3 в ряд, последняя ячейка — переключатель режима.
-    const letters = itemsOf(env.step);
-    const keys = [...letters, ...Array<null>(3 - (letters.length % 3 || 3) + 1).fill(null)];
-    return (
-      <PhoneFrame battery={battery}>
-        <div className={styles.middle} />
-        <Keypad
-          keys={keys}
-          kind="letter"
-          hint={state.hint ? state.letter : null}
-          onKey={(char) => dispatch({ type: 'letterKey', char })}
-          corner={modeSwitch}
-        />
-      </PhoneFrame>
-    );
-  }
-
   return (
     <PhoneFrame battery={battery}>
       <div className={styles.picture}>
-        <WordPicture state={state} />
+        {state.phase === 'find' ? <Character species="owl" size="min(88cqw, 48cqh)" /> : <WordPicture state={state} />}
       </div>
-      <div className={styles.word} data-testid="blend-area">
-        <BlendWord
-          syllables={state.syllables}
-          merged={shownMerged(state)}
-          active={activeOf(state)}
-          autoProgress={autoProgress}
-          hint={state.hint}
-          onLetter={(syllable, letter) => dispatch({ type: 'tapLetter', syllable, letter })}
-          onDragStart={() => dispatch({ type: 'dragStart' })}
-          onDragCancel={() => dispatch({ type: 'dragCancel' })}
-          onMerge={() => dispatch({ type: 'merge' })}
-        />
-      </div>
-      <div className={styles.bottom}>{modeSwitch}</div>
+      {state.phase === 'find' ? (
+        <div className={styles.letters}>
+          <Keypad
+            keys={itemsOf(env.step)}
+            kind="letter"
+            hint={state.hint ? state.letter : null}
+            onKey={(char) => dispatch({ type: 'letterKey', char })}
+            corner={modeSwitch}
+          />
+        </div>
+      ) : (
+        <>
+          <div className={styles.word} data-testid="blend-area">
+            <BlendWord
+              syllables={state.syllables}
+              merged={shownMerged(state)}
+              active={activeOf(state)}
+              autoProgress={autoProgress}
+              hint={state.hint}
+              onLetter={(syllable, letter) => dispatch({ type: 'tapLetter', syllable, letter })}
+              onDragStart={() => dispatch({ type: 'dragStart' })}
+              onDragCancel={() => dispatch({ type: 'dragCancel' })}
+              onMerge={() => dispatch({ type: 'merge' })}
+            />
+          </div>
+          {modeSwitch && <div className={styles.bottom}>{modeSwitch}</div>}
+        </>
+      )}
     </PhoneFrame>
   );
 }
@@ -119,5 +115,5 @@ function WordPicture({ state }: { state: BlendState }) {
   if (!contact) return null;
   const species = characters.get(contact.character)!.species as Species;
   const read = state.merged >= state.syllables.length;
-  return <Character species={species} hidden={!read} mood={read ? 'waving' : 'idle'} size="min(36vw, 160px)" />;
+  return <Character species={species} hidden={!read} mood={read ? 'waving' : 'idle'} size="min(78cqw, 37cqh)" />;
 }

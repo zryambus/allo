@@ -4,8 +4,8 @@
   overflow: auto;
   padding: calc(env(safe-area-inset-top) + 22px) max(20px, env(safe-area-inset-right))
     calc(env(safe-area-inset-bottom) + 24px) max(20px, env(safe-area-inset-left));
-  background: #f7f4ec;
-  color: #292a27;
+  background: var(--bg);
+  color: var(--ink);
   font: 16px/1.45 var(--font);
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -28,7 +28,7 @@
 
 .eyebrow {
   margin: 0 0 4px;
-  color: #68736d;
+  color: var(--ink-soft);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -41,7 +41,7 @@
   min-width: var(--touch-min);
   min-height: var(--touch-min);
   padding: 12px 18px;
-  border: 1px solid #c9cfc8;
+  border: 1px solid #dacfe8;
   border-radius: 16px;
   background: white;
   color: inherit;
@@ -53,6 +53,8 @@
 
 .close {
   flex: 0 0 auto;
+  color: var(--purple);
+  background: var(--lilac);
 }
 
 .sections {
@@ -64,7 +66,7 @@
 
 .section {
   padding: 20px;
-  border: 1px solid #e0e2dc;
+  border: 1px solid #ede5d9;
   border-radius: 22px;
   background: white;
   box-shadow: 0 5px 16px rgb(34 45 38 / 5%);
@@ -108,7 +110,7 @@
   width: 30px;
   height: 30px;
   flex: 0 0 auto;
-  accent-color: #31875a;
+  accent-color: var(--purple);
 }
 
 .toggle input:disabled {
@@ -122,7 +124,7 @@
 }
 
 .field output {
-  color: #68736d;
+  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 
@@ -131,9 +133,9 @@
   min-width: 160px;
   min-height: 56px;
   padding: 8px 36px 8px 12px;
-  border: 1px solid #bcc6be;
+  border: 1px solid #dacfe8;
   border-radius: 12px;
-  background: #fbfcfa;
+  background: var(--surface);
   color: inherit;
   font: inherit;
 }
@@ -142,12 +144,12 @@
   width: min(48%, 280px);
   min-width: 140px;
   min-height: 56px;
-  accent-color: #31875a;
+  accent-color: var(--purple);
 }
 
 .note {
   margin: 12px 0 0;
-  color: #68736d;
+  color: var(--ink-soft);
 }
 
 .statsRow {
@@ -163,7 +165,7 @@
 }
 
 .statsRow:first-child {
-  color: #68736d;
+  color: var(--ink-soft);
   font-size: 11px;
   font-weight: 800;
 }
@@ -207,7 +209,7 @@
   min-height: 44px;
   display: flex;
   align-items: center;
-  color: #235d7a;
+  color: var(--purple);
   text-underline-offset: 3px;
 }
 

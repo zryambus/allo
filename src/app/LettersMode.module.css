@@ -1,8 +1,4 @@
 /* Режим «Буквы»: картинка (если слово — имя контакта), слово с проводом, внизу переключатель. */
-.middle {
-  flex: 1;
-}
-
 .picture {
   flex: 1;
   min-height: 0;
@@ -12,12 +8,16 @@
 
 .word {
   flex: 1;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   place-items: center;
 }
 
+.letters {
+  composes: dialer from './PhoneScreen.module.css';
+  padding-top: clamp(18px, 3cqh, 30px);
+}
 .bottom {
-  display: flex;
-  justify-content: flex-start;
-  padding: 8px 0 var(--press-depth);
+  composes: keypad from '../ui/keypad/Keypad.module.css';
+  --switch-background: #fffffff2;
 }

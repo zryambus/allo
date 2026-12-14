@@ -1,42 +1,43 @@
 .key {
+  display: grid;
+  place-items: center;
   width: var(--key-size);
   height: var(--key-size);
+  padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--key);
-  color: var(--ink);
+  background: #e9e9f1;
+  color: #242135;
   font-family: var(--font);
-  font-size: calc(var(--key-size) * 0.48);
-  font-weight: 800;
+  font-size: calc(var(--key-size) * 0.49);
+  font-weight: 630;
   line-height: 1;
-  box-shadow: 0 var(--press-depth) 0 var(--key-shadow);
   cursor: pointer;
   transition:
-    transform 60ms ease-out,
-    box-shadow 60ms ease-out,
-    opacity 150ms;
+    background 110ms,
+    scale 110ms;
 }
 
 .key[data-kind='letter'] {
-  font-size: calc(var(--key-size) * 0.52);
-  color: #3b6fd8;
+  background: var(--lilac);
+  color: var(--purple);
+  font-size: calc(var(--key-size) * 0.5);
+  font-weight: 850;
 }
 
 .key[data-pressed] {
-  transform: translateY(var(--press-depth));
-  box-shadow: 0 0 0 var(--key-shadow);
+  background: #cbc9db;
+  scale: 0.96;
 }
 
 .key[data-state='hint'] {
   background: #fff3d1;
-  box-shadow:
-    0 var(--press-depth) 0 var(--key-shadow),
-    0 0 0 6px var(--hint);
+  box-shadow: 0 0 0 4px var(--hint);
   animation: glow 1.1s ease-in-out infinite;
 }
 
 .key[data-state='hint'][data-pressed] {
-  box-shadow: 0 0 0 6px var(--hint);
+  animation: none;
 }
 
 .key[data-state='dimmed'] {
@@ -45,10 +46,8 @@
 
 @keyframes glow {
   50% {
-    box-shadow:
-      0 var(--press-depth) 0 var(--key-shadow),
-      0 0 0 10px var(--hint-glow);
-    scale: 1.06;
+    box-shadow: 0 0 0 6px var(--hint-glow);
+    scale: 1.02;
   }
 }
 

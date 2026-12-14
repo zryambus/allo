@@ -60,6 +60,16 @@ describe('набор номера', () => {
     expect(typed).toMatchObject({ progress: 1, hintShown: false, usedHint: false });
   });
 
+  it('стирание возвращает подсказку на предыдущую позицию, затем отменяет выбор', () => {
+    const e = env(3, 'afterPause');
+    const r = run(
+      [{ type: 'select', id: 'cat' }, ...keys(cat.number[0]!), { type: 'pause' }, { type: 'backspace' }],
+      e,
+    );
+    expect(r.state).toMatchObject({ selected: 'cat', progress: 0, hintShown: false, usedHint: true });
+    expect(reduce(r.state, { type: 'backspace' }, e).state).toEqual(initialState);
+  });
+
   it('выбор другого контакта начинает набор заново', () => {
     const { state } = run(
       [{ type: 'select', id: 'cat' }, ...keys(cat.number[0]!), { type: 'select', id: 'owl' }],
@@ -81,9 +91,17 @@ describe('свободная игра', () => {
     ]);
   });
 
-  it('длинный случайный номер дозванивается до случайного абонента', () => {
-    const { state } = run(keys('8'.repeat(FREE_MAX)), env(3));
-    expect(state).toMatchObject({ phase: 'ringing', callee: { kind: 'random' } });
+  it('на пределе длины можно исправить последнюю цифру до звонка', () => {
+    const number = '0'.repeat(FREE_MAX);
+    const full = run(keys(number), env(3));
+    expect(full.state).toMatchObject({ phase: 'home', free: number });
+    expect(run(keys('8'), env(3), full.state)).toEqual({ state: full.state, effects: [] });
+    const edited = run([{ type: 'backspace' }, ...keys('1')], env(3), full.state);
+    expect(edited.state).toMatchObject({ free: number.slice(0, -1) + '1' });
+  });
+
+  it('пустой номер нельзя стереть или вызвать', () => {
+    expect(run([{ type: 'backspace' }, { type: 'call' }], env(3))).toEqual({ state: initialState, effects: [] });
   });
 
   it('номер контакта, набранный по памяти, и зелёная трубка — звонок этому контакту', () => {
@@ -92,9 +110,13 @@ describe('свободная игра', () => {
     expect(effects).not.toContainEqual(expect.objectContaining({ kind: 'dialed' }));
   });
 
-  it('непонятный номер и зелёная трубка — случайный абонент', () => {
-    const { state } = run([...keys('0'), { type: 'call' }], env(2));
-    expect(state).toMatchObject({ phase: 'ringing', callee: { kind: 'random' } });
+  it('незнакомый номер сохраняется при сбросе во время гудков', () => {
+    const { state } = run([...keys('01'), { type: 'call' }], env(2));
+    expect(state).toEqual({ phase: 'ringing', callee: { kind: 'unknown', number: '01' } });
+    expect(reduce(state, { type: 'hangUp' }, env(2))).toEqual({
+      state: { ...initialState, free: '01' },
+      effects: [{ kind: 'stopAll' }],
+    });
   });
 });
 
@@ -166,11 +188,16 @@ describe('разговор', () => {
     expect(reduce(ringing, { type: 'hangUp' }, env(3)).state).toEqual(initialState);
   });
 
-  it('случайный абонент говорит смешную фразу и кладёт трубку', () => {
-    const random: State = { phase: 'ringing', callee: { kind: 'random', id: 'owl' } };
-    const r = reduce(random, { type: 'ringDone' }, env(3));
-    expect(r.effects).toContainEqual({ kind: 'line', clip: 'phrase-random-call', seq: 1 });
-    expect(reduce(r.state, { type: 'lineEnded', seq: 1 }, env(3)).state).toEqual(initialState);
+  it('после ответа об отсутствии абонента номер остаётся для исправления', () => {
+    const r = run([...keys('019'), { type: 'call' }, { type: 'ringDone' }], env(3));
+    expect(r.effects.slice(-3)).toEqual([
+      { kind: 'ring' },
+      { kind: 'stopRing' },
+      { kind: 'line', clip: 'phrase-number-not-found', seq: 1 },
+    ]);
+    const expected = { state: { ...initialState, free: '019' }, effects: [{ kind: 'stopAll' }] };
+    expect(reduce(r.state, { type: 'lineEnded', seq: 1 }, env(3))).toEqual(expected);
+    expect(reduce(r.state, { type: 'hangUp' }, env(3))).toEqual(expected);
   });
 });
 

@@ -1,15 +1,13 @@
 :root {
   font-family: var(--font);
   color: var(--ink);
-  background: var(--bg);
+  background: radial-gradient(#dacaf5 1.35px, transparent 1.5px) center / 27px 27px #f1eaff;
 }
-
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
-
 html,
 body,
 #root {
@@ -17,9 +15,7 @@ body,
   height: 100%;
   overflow: hidden;
 }
-
 body {
-  /* Детские жесты: без выделения текста, контекстного меню, зума двойным тапом и pull-to-refresh. */
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -27,67 +23,85 @@ body {
   touch-action: manipulation;
   overscroll-behavior: none;
 }
-
 button {
   font: inherit;
   touch-action: manipulation;
 }
-
-.screen {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  /* Вырез экрана и системные панели. */
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-
-.power-button {
-  width: min(60vw, 260px);
-  aspect-ratio: 1;
-  min-width: var(--touch-min);
-  border: none;
-  border-radius: 50%;
-  background: var(--green);
-  color: #fff;
-  box-shadow: 0 10px 0 var(--green-dark);
-  cursor: pointer;
-  animation: pulse 1.6s ease-in-out infinite;
-}
-
-.power-button:active {
-  transform: translateY(8px);
-  box-shadow: 0 2px 0 var(--green-dark);
-}
-
-.power-button svg {
-  width: 70%;
-  height: 70%;
-}
-
+.screen,
 .phone {
   height: 100%;
 }
-
+@media (min-width: 560px) and (min-height: 720px) {
+  .screen,
+  .phone {
+    --shell-height: min(95dvh, 930px);
+    width: clamp(398px, calc(var(--shell-height) * 0.55), 510px);
+    height: var(--shell-height);
+    margin: calc((100dvh - var(--shell-height)) / 2) auto;
+    border-radius: 52px;
+    border: 9px solid #362c49;
+    overflow: hidden;
+    box-shadow:
+      0 4px #211931,
+      0 23px 42px -10px #38205644;
+  }
+}
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  background: var(--forest);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.logo {
+  color: var(--purple);
+  font-size: min(19vw, 11dvh, 100px);
+  line-height: 1;
+  font-weight: 1000;
+  letter-spacing: -0.05em;
+  transform: rotate(-5deg);
+  -webkit-text-stroke: 0.115em var(--surface);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0.055em 0 #5c499c35);
+}
+.power-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  border: 4px solid var(--surface);
+  border-radius: 50px;
+  padding: 8px 26px 8px 15px;
+  background: #088457;
+  color: #fff;
+  font-weight: 950;
+  font-size: clamp(18px, 5vw, 23px);
+  box-shadow:
+    0 5px 0 #205d45,
+    0 8px 16px #2c463339;
+  cursor: pointer;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.power-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--green-dark);
+}
+.power-button svg {
+  width: 52px;
+  height: 52px;
+}
 .empty-battery {
   margin: auto;
   scale: 3;
 }
-
-.hint {
-  margin: 0;
-  font-size: 1.25rem;
-  opacity: 0.7;
-}
-
 @keyframes pulse {
   50% {
-    scale: 1.05;
+    scale: 1.04;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .power-button {
     animation: none;

@@ -1,27 +1,21 @@
 .switch {
-  width: var(--touch-min);
-  height: var(--touch-min);
-  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--key-size);
+  height: var(--key-size);
+  padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--key);
-  color: var(--ink);
+  background: var(--switch-background, transparent);
+  color: var(--purple);
   font-family: var(--font);
-  font-size: 28px;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: 950;
   line-height: 1;
-  box-shadow: 0 var(--press-depth) 0 var(--key-shadow);
   cursor: pointer;
-  transition:
-    transform 60ms ease-out,
-    box-shadow 60ms ease-out;
-}
-
-.switch[data-mode='digits'] {
-  color: #3b6fd8;
+  transition: background 110ms;
 }
 
 .switch[data-pressed] {
-  transform: translateY(var(--press-depth));
-  box-shadow: 0 0 0 var(--key-shadow);
+  background: #dedbe9;
 }
